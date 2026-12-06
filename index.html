@@ -37,6 +37,7 @@
     header img { height: 30px; width: auto; display: block; }
     header nav a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 15px; }
     header nav a:hover { color: var(--text); }
+    header nav { display: flex; align-items: center; white-space: nowrap; }
 
     .hero { padding: 72px 0 96px; text-align: center; }
     .badge {
@@ -101,19 +102,50 @@
     .features h3 { font-size: 17px; }
     .features p { font-size: 15px; }
 
-    .involve { text-align: center; }
+    header nav a.nav-cta {
+      color: var(--orange);
+      border: 1px solid rgba(247,148,29,.5);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+    header nav a.nav-cta:hover { color: #111; background: var(--orange); }
+
+    .involve {
+      background:
+        radial-gradient(800px 320px at 50% 0%, rgba(247,148,29,.14), transparent 70%),
+        var(--bg);
+    }
+    .involve .head { text-align: center; }
     .involve .lead { margin-left: auto; margin-right: auto; }
+    .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    a.way, button.way {
+      display: block;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s, transform .15s;
+    }
+    a.way:hover, button.way:hover { border-color: rgba(247,148,29,.6); transform: translateY(-2px); }
+    .way .icon { font-size: 26px; line-height: 1; margin-bottom: 14px; }
+    .way .go { display: inline-block; margin-top: 14px; color: var(--orange); font-weight: 600; font-size: 15px; }
+
+    .closer { text-align: center; padding: 96px 0; }
+    .closer h2 { font-size: clamp(30px, 4.5vw, 44px); max-width: 18ch; margin: 0 auto 16px; line-height: 1.1; }
+    .closer p { color: var(--muted); max-width: 48ch; margin: 0 auto 32px; }
 
     footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: 14px; }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
     footer img { height: 22px; opacity: .8; }
 
     @media (max-width: 860px) {
-      .features { grid-template-columns: 1fr 1fr; }
+      header nav a[href="#whats-new"], header nav a[href="#features"] { display: none; }
+      .features, .ways { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 600px) {
-      header nav { display: none; }
-      .announce, .features { grid-template-columns: 1fr; }
+      header nav a:not(.nav-cta) { display: none; }
+      .announce, .features, .ways { grid-template-columns: 1fr; }
       .hero { padding: 40px 0 64px; }
       section { padding: 56px 0; }
     }
@@ -127,6 +159,7 @@
         <a href="#whats-new">What's new</a>
         <a href="#features">Features</a>
         <a href="https://github.com/AXtime/axtime-rm">GitHub</a>
+        <a class="nav-cta" href="#get-involved">Get involved</a>
       </nav>
     </div>
   </header>
@@ -135,10 +168,10 @@
     <div class="hero wrap">
       <span class="badge">Announcement</span>
       <h1>Rewritten from scratch. <span>Now open source.</span></h1>
-      <p>AXti.me RM runs your autocross event, from registration to timing to realtime live results. It has been completely rebuilt, and the code is now open for everyone.</p>
+      <p>AXti.me RM runs your autocross event, from registration to timing to realtime live results. It has been completely rebuilt, and the code is now open for everyone. Help us shape what comes next.</p>
       <div class="ctas">
-        <a class="btn primary" href="https://github.com/AXtime/axtime-rm">View on GitHub</a>
-        <a class="btn" href="#whats-new">What's new</a>
+        <a class="btn primary" href="#get-involved">Get involved</a>
+        <a class="btn" href="https://github.com/AXtime/axtime-rm">View on GitHub</a>
       </div>
     </div>
 
@@ -157,6 +190,51 @@
             <h3>Open source</h3>
             <p>The source code is public. Run it, read it, change it, and help make it better for every club.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="get-involved" class="involve">
+      <div class="wrap">
+        <div class="head">
+          <h2>Get involved</h2>
+          <p class="lead">RM is built by people who run autocross events, for people who run autocross events. Every star, bug report and idea helps it get better for every club.</p>
+        </div>
+        <div class="ways">
+          <a class="card way" href="https://github.com/AXtime/axtime-rm">
+            <div class="icon">⭐</div>
+            <h3>Star and watch</h3>
+            <p>Show your support and get notified the moment the code and first release land.</p>
+            <span class="go">Star on GitHub →</span>
+          </a>
+          <a class="card way" href="https://github.com/AXtime/axtime-rm/issues">
+            <div class="icon">💡</div>
+            <h3>Share ideas and issues</h3>
+            <p>Tell us what your events need, what slowed you down in RM 2.x, and what you'd change.</p>
+            <span class="go">Open an issue →</span>
+          </a>
+          <a class="card way" href="https://github.com/AXtime/axtime-rm">
+            <div class="icon">🛠️</div>
+            <h3>Contribute code</h3>
+            <p>Fix a bug, build a feature or improve the docs. Pull requests are welcome.</p>
+            <span class="go">Browse the code →</span>
+          </a>
+          <div class="card way" style="cursor:default">
+            <div class="icon">🏁</div>
+            <h3>Run it at your club</h3>
+            <p>Talk to your region's timing and scoring crew. The more events that use RM, the faster it improves.</p>
+          </div>
+          <div class="card way" style="cursor:default">
+            <div class="icon">🧪</div>
+            <h3>Test early builds</h3>
+            <p>Try new versions at practice events and tell us what breaks before race day does.</p>
+          </div>
+          <button class="card way" type="button" id="share">
+            <div class="icon">📣</div>
+            <h3>Spread the word</h3>
+            <p>Share axti.me with your club, your region and your local autocross groups.</p>
+            <span class="go" id="share-label">Copy the link →</span>
+          </button>
         </div>
       </div>
     </section>
@@ -186,11 +264,14 @@
       </div>
     </section>
 
-    <section class="involve">
+    <section class="closer">
       <div class="wrap">
-        <h2>Get involved</h2>
-        <p class="lead">Star the repo, try it at your next event, report issues and send pull requests.</p>
-        <a class="btn primary" href="https://github.com/AXtime/axtime-rm">Go to the repository</a>
+        <h2>Help build <span style="color:var(--orange)">the next RM.</span></h2>
+        <p>It's open source and community-driven now. Star the repo, share your ideas and bring a friend from your club.</p>
+        <div class="ctas">
+          <a class="btn primary" href="https://github.com/AXtime/axtime-rm">Star on GitHub</a>
+          <a class="btn" href="https://github.com/AXtime/axtime-rm/issues">Share an idea</a>
+        </div>
       </div>
     </section>
   </main>
@@ -201,5 +282,20 @@
       <span>© 2026 AXti.me</span>
     </div>
   </footer>
+  <script>
+    document.getElementById('share').addEventListener('click', async () => {
+      const url = 'https://axti.me';
+      const label = document.getElementById('share-label');
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: 'AXti.me RM is now open source', url });
+        } else {
+          await navigator.clipboard.writeText(url);
+          label.textContent = 'Link copied ✓';
+          setTimeout(() => { label.textContent = 'Copy the link →'; }, 2000);
+        }
+      } catch (e) {}
+    });
+  </script>
 </body>
 </html>

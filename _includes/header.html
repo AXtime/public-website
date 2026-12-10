@@ -1,0 +1,19 @@
+{%- comment -%}
+  The one site header. Every page gets it from _layouts/default.html, so the
+  logo and menu are the same on every page. Links are site-root paths so they
+  work from any page; the current page's link gets aria-current.
+{%- endcomment -%}
+{%- assign home = '/' | relative_url -%}
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="{{ home }}"><img src="{{ '/media/axti-logo-horiz-282w.png' | relative_url }}" alt="AXti.me" width="282" height="44"></a>
+      <nav aria-label="Main">
+        <a class="nav-wide" href="{{ home }}#whats-new">What's new</a>
+        <a class="nav-wide" href="{{ home }}#features">Features</a>
+        <a class="nav-mid" href="{{ '/mission.html' | relative_url }}"{% if page.url == '/mission.html' %} aria-current="page"{% endif %}>Mission</a>
+        <a class="nav-mid" href="https://github.com/AXtime/axtime-rm">GitHub</a>
+        <a class="nav-mid" href="{{ home }}#donate">Donate</a>
+        <a class="nav-cta" href="{{ home }}#get-involved">Get involved</a>
+      </nav>
+    </div>
+  </header>

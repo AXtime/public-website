@@ -20,12 +20,17 @@ body {
 a { color: var(--orange); }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-header { padding: 28px 0; }
-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-header img { height: 30px; width: auto; display: block; }
-header nav a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 15px; }
-header nav a:hover { color: var(--text); }
-header nav { display: flex; align-items: center; white-space: nowrap; }
+/* Site header: the same on every page (_includes/header.html). Fixed sizes so
+   it never moves between pages; scrollbar-gutter keeps short and long pages
+   the same width where the browser shows a scrollbar. */
+html { scrollbar-gutter: stable; }
+.site-header { height: 96px; }
+.site-header .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.site-header .logo { flex: 0 1 auto; min-width: 0; }
+.site-header img { height: 30px; width: auto; max-width: 100%; object-fit: contain; object-position: left; display: block; }
+.site-header nav { display: flex; align-items: center; gap: 24px; flex: none; white-space: nowrap; }
+.site-header nav a { color: var(--muted); text-decoration: none; font-size: 15px; line-height: 24px; }
+.site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--text); }
 
 .hero { padding: 72px 0 96px; text-align: center; }
 .badge {
@@ -90,13 +95,13 @@ h2 { font-size: 30px; letter-spacing: -0.01em; margin: 0 0 12px; }
 .features h3 { font-size: 17px; }
 .features p { font-size: 15px; }
 
-header nav a.nav-cta {
+.site-header nav a.nav-cta {
   color: var(--orange);
   border: 1px solid rgba(247,148,29,.5);
   padding: 7px 14px;
   border-radius: 999px;
 }
-header nav a.nav-cta:hover { color: #111; background: var(--orange); }
+.site-header nav a.nav-cta:hover { color: #111; background: var(--orange); }
 
 .involve {
   background:
@@ -155,11 +160,12 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 footer img { height: 22px; opacity: .8; }
 
 @media (max-width: 860px) {
-  header nav a[href="#whats-new"], header nav a[href="#features"] { display: none; }
+  .site-header nav .nav-wide { display: none; }
   .features, .ways { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
-  header nav a:not(.nav-cta) { display: none; }
+  .site-header nav .nav-mid { display: none; }
+  .site-header { height: 80px; }
   .announce, .features, .ways, .donate { grid-template-columns: 1fr; }
   .donate { padding: 26px; }
   .hero { padding: 40px 0 64px; }
@@ -177,4 +183,8 @@ footer img { height: 22px; opacity: .8; }
 .promises { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .quote { font-size: clamp(22px, 3vw, 28px); line-height: 1.35; font-weight: 600; max-width: 30ch; margin: 0 0 16px; }
 @media (max-width: 860px) { .mantras { grid-template-columns: 1fr; } }
+@media (max-width: 380px) {
+  .wrap { padding: 0 16px; }
+  .site-header img { height: 24px; }
+}
 @media (max-width: 600px) { .promises { grid-template-columns: 1fr; } }

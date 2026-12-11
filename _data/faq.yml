@@ -1,0 +1,43 @@
+# Questions and answers on the home page (index.html, #faq). The same list goes
+# into the page's FAQPage structured data (_includes/structured-data.html), so
+# search engines and AI assistants read exactly what visitors see.
+# Answers are HTML. Keep them short and factual, and only say what the docs
+# (docs.axti.me) and the RM repository say is true.
+- q: What is AXti.me RM?
+  a: >-
+    AXti.me RM is free, open-source software that runs an autocross (solo) event: registration
+    and check-in, timing, and live results. It runs on one laptop or Raspberry Pi at the event,
+    and every phone on the event Wi-Fi can follow the results as cars finish.
+- q: How much does it cost?
+  a: >-
+    Nothing. RM is free to use, change and share, with no subscriptions, per-event fees or paid
+    edition. It is licensed under the
+    <a href="https://github.com/AXtime/axtime-rm/blob/main/LICENSE">GNU AGPL-3.0</a>.
+- q: What computers does it run on?
+  a: >-
+    Windows 10 or 11 (64-bit), Macs with Apple silicon or Intel processors, a Raspberry Pi 4 or 5
+    with 64-bit Raspberry Pi OS, and Linux PCs. It is a single program you download and run, with
+    no database to install. Phones, tablets and other laptops use it from a web browser.
+- q: Does it need internet at the event?
+  a: >-
+    No. An event runs from start to finish with no internet connection. Publishing results online
+    at <a href="https://live.axti.me">live.axti.me</a> is optional.
+- q: Which timing hardware does it work with?
+  a: >-
+    Timers that use the JaCircuits Normal or JaCircuits Chrono interface, and Race America TLink
+    sensors, over a serial (USB-to-serial) cable. Without a timer, the Manual Timer screen times
+    runs from a phone. See <a href="https://docs.axti.me/timing-hardware">Timing hardware</a>.
+- q: Can my club move over from RM 2?
+  a: >-
+    Yes. RM 3 imports an RM 2.x backup (versions 2.1 to 2.3.7): the club, members and cars,
+    seasons with classes, PAX indexes and points, and every event with its runs. See
+    <a href="https://docs.axti.me/moving-from-rm2">Moving from RM 2.x</a>.
+- q: Is RM 3 ready for race day?
+  a: >-
+    Not yet. RM 3 is in alpha testing: try it at practice events and tell us what breaks, but keep
+    RM 2 for race day for now. Test builds are on the
+    <a href="https://github.com/AXtime/axtime-rm/releases">Releases page</a>.
+- q: Where are the guides?
+  a: >-
+    At <a href="https://docs.axti.me">docs.axti.me</a>: a quick start, the Raspberry Pi guide,
+    event-day Wi-Fi, timing hardware, backups and upgrades.

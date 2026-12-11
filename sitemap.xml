@@ -1,0 +1,16 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%}
+  Every page of the site, for search engines. A new .html page with front
+  matter is listed by itself; add sitemap: false to its front matter to leave
+  it out. robots.txt points here.
+{%- endcomment %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in site.html_pages %}
+  {%- unless p.sitemap == false %}
+  <url><loc>{{ p.url | absolute_url | replace: '/index.html', '/' }}</loc></url>
+  {%- endunless %}
+{%- endfor %}
+</urlset>

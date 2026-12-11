@@ -1,0 +1,9 @@
+---
+layout: null
+---
+# Everyone is welcome to read this site: search engines and AI assistants
+# alike. The more places that can explain AXti.me RM correctly, the better.
+User-agent: *
+Allow: /
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}

@@ -4,8 +4,10 @@ title: "Download AXti.me RM — latest release"
 description: "Download the latest AXti.me RM 3 release for Windows, Mac, Linux or Raspberry Pi. One program, no installer, runs offline at the event."
 ---
 {%- comment -%}
-  Download page. The newest release (prereleases included, since GitHub's
-  /releases/latest skips them) is read from the GitHub API in the browser.
+  Download page with two channels, read from the GitHub API in the browser:
+  Stable (newest full release) and Preview (newest prerelease, shown only when
+  it's newer than Stable). GitHub's /releases/latest skips prereleases, so the
+  page reads the release list instead.
   Without JavaScript, or if GitHub doesn't answer, every link still goes to
   the releases page, so the page always works.
 {%- endcomment -%}
@@ -19,6 +21,11 @@ description: "Download the latest AXti.me RM 3 release for Windows, Mac, Linux o
 
     <section class="dl-top">
       <div class="wrap">
+        <div class="dl-channels" id="dl-channels" role="tablist" aria-label="Release channel" hidden>
+          <button type="button" role="tab" id="dl-tab-stable" data-channel="stable" aria-selected="false">Stable</button>
+          <button type="button" role="tab" id="dl-tab-preview" data-channel="preview" aria-selected="false">Preview</button>
+        </div>
+        <p class="dl-channel-note" id="dl-channel-note" hidden></p>
         <div class="dl-pick" id="dl-pick">
           <div>
             <div class="dl-meta">
@@ -34,7 +41,7 @@ description: "Download the latest AXti.me RM 3 release for Windows, Mac, Linux o
             <a class="dl-alt" id="dl-alt" href="{{ releases }}" hidden></a>
           </div>
         </div>
-        <p class="dl-warn" id="dl-warn" hidden><strong>This is a test build.</strong> Try it at practice events and tell us what breaks, but keep RM 2 for race day until RM 3 is released.</p>
+        <p class="dl-warn" id="dl-warn" hidden><strong>This is a test build.</strong> Try it at practice events and tell us what breaks. For race day, use the stable release (or RM 2 until RM 3 has one).</p>
       </div>
     </section>
 

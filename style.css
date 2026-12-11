@@ -237,3 +237,18 @@ code { font-size: .92em; background: var(--surface); border: 1px solid var(--lin
   .dl-actions .btn { text-align: center; }
   .dl-grid { grid-template-columns: 1fr; }
 }
+.dl-channels { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.dl-channels button {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.dl-channels button[aria-selected="true"] { background: var(--orange); color: #111; }
+.dl-channels button:disabled { cursor: default; opacity: .6; }
+.dl-channel-note { margin: 0 0 16px; color: var(--muted); font-size: 15px; }

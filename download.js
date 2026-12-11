@@ -1,10 +1,10 @@
-// Download page: find the newest AXti.me RM release and point the links at its files.
-// GitHub's /releases/latest skips prereleases, so read the list and take the newest
-// published one, prerelease or not. If anything fails, the page keeps its links to the
-// releases page.
+// Download page: find the newest AXti.me RM releases and point the links at their files.
+// Two channels: Stable is the newest full release, Preview the newest prerelease (shown
+// only when it's newer than Stable). GitHub's /releases/latest skips prereleases, so read
+// the list instead. If anything fails, the page keeps its links to the releases page.
 (() => {
-  const API = 'https://api.github.com/repos/AXtime/axtime-rm/releases?per_page=10';
-  const CACHE_KEY = 'axtime-latest-release';
+  const API = 'https://api.github.com/repos/AXtime/axtime-rm/releases?per_page=30';
+  const CACHE_KEY = 'axtime-releases';
   const CACHE_MS = 10 * 60 * 1000;
 
   /** The builds we offer, by the end of the asset name. */
@@ -18,33 +18,35 @@
 
   const $ = (id) => document.getElementById(id);
 
-  async function loadRelease() {
+  const slim = (r) =>
+    r && {
+      tag: r.tag_name,
+      prerelease: r.prerelease,
+      published: r.published_at,
+      url: r.html_url,
+      assets: r.assets.map((a) => ({ name: a.name, size: a.size, url: a.browser_download_url })),
+    };
+
+  /** { stable, preview }: either can be null. */
+  async function loadChannels() {
     try {
       const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
-      if (cached && Date.now() - cached.at < CACHE_MS) return cached.release;
+      if (cached && Date.now() - cached.at < CACHE_MS) return cached.channels;
     } catch (e) {}
     const res = await fetch(API, { headers: { Accept: 'application/vnd.github+json' } });
     if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
-    const list = await res.json();
-    const release = list
+    const list = (await res.json())
       .filter((r) => !r.draft && r.published_at)
-      .sort((a, b) => b.published_at.localeCompare(a.published_at))[0];
-    if (!release) throw new Error('No releases yet');
-    const slim = {
-      tag: release.tag_name,
-      prerelease: release.prerelease,
-      published: release.published_at,
-      url: release.html_url,
-      assets: release.assets.map((a) => ({
-        name: a.name,
-        size: a.size,
-        url: a.browser_download_url,
-      })),
-    };
+      .sort((a, b) => b.published_at.localeCompare(a.published_at));
+    const stable = list.find((r) => !r.prerelease) || null;
+    const newest = list[0];
+    const preview = newest && newest.prerelease ? newest : null;
+    if (!stable && !preview) throw new Error('No releases yet');
+    const channels = { stable: slim(stable), preview: slim(preview) };
     try {
-      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), release: slim }));
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), channels }));
     } catch (e) {}
-    return slim;
+    return channels;
   }
 
   /** Which build fits this computer, or null for a phone or tablet. */
@@ -78,13 +80,9 @@
   const sizeText = (bytes) => `${Math.round(bytes / 1e6)} MB`;
   const findAsset = (release, end) => release.assets.find((a) => a.name.endsWith(`-${end}`));
 
-  async function main() {
-    let release;
-    try {
-      release = await loadRelease();
-    } catch (e) {
-      return; // Keep the links to the releases page.
-    }
+  /** Point the page at one channel's release. */
+  function show(channel, pick, channels) {
+    const release = channels[channel];
     const version = release.tag.replace(/^v/, '');
     const date = new Date(release.published).toLocaleDateString(undefined, {
       year: 'numeric',
@@ -92,6 +90,9 @@
       day: 'numeric',
     });
 
+    for (const tab of document.querySelectorAll('.dl-channels button')) {
+      tab.setAttribute('aria-selected', String(tab.dataset.channel === channel));
+    }
     $('dl-version').textContent = `Version ${version}`;
     $('dl-date').textContent = `Released ${date}`;
     $('dl-all-version').textContent = `version ${version}`;
@@ -99,17 +100,19 @@
     $('dl-warn').hidden = !release.prerelease;
     $('dl-notes').href = release.url;
     const sums = release.assets.find((a) => a.name === 'SHA256SUMS');
-    if (sums) $('dl-sums').href = sums.url;
+    $('dl-sums').href = sums ? sums.url : release.url;
 
     for (const card of document.querySelectorAll('.dl-file')) {
       const asset = findAsset(release, card.dataset.asset);
-      if (!asset) continue;
-      card.href = asset.url;
-      card.querySelector('.dl-name').textContent = `${asset.name} · ${sizeText(asset.size)}`;
+      card.href = asset ? asset.url : release.url;
+      card.querySelector('.dl-name').textContent = asset
+        ? `${asset.name} · ${sizeText(asset.size)}`
+        : card.dataset.asset;
+      card.classList.remove('dl-match');
     }
 
-    const pick = await detectBuild();
     const main = pick && findAsset(release, BUILDS[pick.key].asset);
+    $('dl-alt').hidden = true;
     if (!main) {
       $('dl-title').textContent = 'Download it on your computer';
       $('dl-hint').textContent =
@@ -130,6 +133,34 @@
       $('dl-alt').href = alt.url;
       $('dl-alt').hidden = false;
     }
+  }
+
+  async function main() {
+    let channels;
+    try {
+      channels = await loadChannels();
+    } catch (e) {
+      return; // Keep the links to the releases page.
+    }
+    const pick = await detectBuild();
+
+    // The switch only shows when there's a preview newer than the stable release.
+    if (channels.preview) {
+      $('dl-channels').hidden = false;
+      if (!channels.stable) {
+        $('dl-tab-stable').disabled = true;
+        $('dl-tab-stable').textContent = 'Stable: coming soon';
+        $('dl-channel-note').textContent =
+          'There is no stable release of RM 3 yet. The preview is the newest test build.';
+        $('dl-channel-note').hidden = false;
+      }
+      for (const tab of document.querySelectorAll('.dl-channels button')) {
+        tab.addEventListener('click', () => {
+          if (channels[tab.dataset.channel]) show(tab.dataset.channel, pick, channels);
+        });
+      }
+    }
+    show(channels.stable ? 'stable' : 'preview', pick, channels);
   }
 
   main();

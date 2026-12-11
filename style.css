@@ -157,7 +157,7 @@ a.way:hover, button.way:hover { border-color: rgba(247,148,29,.6); transform: tr
 
 footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-footer img { height: 22px; opacity: .8; }
+footer img { height: 22px; width: auto; display: block; opacity: .8; }
 
 @media (max-width: 860px) {
   .site-header nav .nav-wide { display: none; }
@@ -184,7 +184,7 @@ footer img { height: 22px; opacity: .8; }
 .quote { font-size: clamp(22px, 3vw, 28px); line-height: 1.35; font-weight: 600; max-width: 30ch; margin: 0 0 16px; }
 @media (max-width: 860px) { .mantras { grid-template-columns: 1fr; } }
 @media (max-width: 380px) {
-  .wrap { padding: 0 16px; }
+  .wrap { padding-left: 16px; padding-right: 16px; }
   .site-header img { height: 24px; }
 }
 @media (max-width: 600px) { .promises { grid-template-columns: 1fr; } }

@@ -1,0 +1,106 @@
+---
+layout: default
+title: "Download AXti.me RM — latest release"
+description: "Download the latest AXti.me RM 3 release for Windows, Mac, Linux or Raspberry Pi. One program, no installer, runs offline at the event."
+---
+{%- comment -%}
+  Download page. The newest release (prereleases included, since GitHub's
+  /releases/latest skips them) is read from the GitHub API in the browser.
+  Without JavaScript, or if GitHub doesn't answer, every link still goes to
+  the releases page, so the page always works.
+{%- endcomment -%}
+{%- assign releases = 'https://github.com/AXtime/axtime-rm/releases' -%}
+  <main>
+    <div class="page-hero wrap">
+      <span class="badge">Download</span>
+      <h1>Download <span style="color:var(--orange)">AXti.me RM</span></h1>
+      <p>One program, no installer. Run it on a laptop or Raspberry Pi at the event and phones connect over the event Wi-Fi. No internet needed.</p>
+    </div>
+
+    <section class="dl-top">
+      <div class="wrap">
+        <div class="dl-pick" id="dl-pick">
+          <div>
+            <div class="dl-meta">
+              <span class="dl-version" id="dl-version">Latest release</span>
+              <span class="dl-tag" id="dl-pre" hidden>Alpha</span>
+              <span class="dl-date" id="dl-date"></span>
+            </div>
+            <h2 id="dl-title">Get the latest release</h2>
+            <p id="dl-hint">Pick the file for your computer on the releases page.</p>
+          </div>
+          <div class="dl-actions">
+            <a class="btn primary" id="dl-main" href="{{ releases }}">Download from GitHub</a>
+            <a class="dl-alt" id="dl-alt" href="{{ releases }}" hidden></a>
+          </div>
+        </div>
+        <p class="dl-warn" id="dl-warn" hidden><strong>This is a test build.</strong> Try it at practice events and tell us what breaks, but keep RM 2 for race day until RM 3 is released.</p>
+      </div>
+    </section>
+
+    <section id="all-downloads">
+      <div class="wrap">
+        <h2>All downloads</h2>
+        <p class="lead">Every build of <span id="dl-all-version">the latest release</span>. Unzip it and run <code>axtime</code> (<code>axtime.exe</code> on Windows).</p>
+        <div class="dl-grid">
+          <a class="card dl-file" data-asset="win-x64.zip" href="{{ releases }}">
+            <h3>Windows</h3>
+            <p>Windows 10 or 11, 64-bit</p>
+            <span class="dl-name">win-x64.zip</span>
+          </a>
+          <a class="card dl-file" data-asset="darwin-arm64.zip" href="{{ releases }}">
+            <h3>Mac with Apple silicon</h3>
+            <p>M1 and later</p>
+            <span class="dl-name">darwin-arm64.zip</span>
+          </a>
+          <a class="card dl-file" data-asset="darwin-x64.zip" href="{{ releases }}">
+            <h3>Mac with Intel</h3>
+            <p>Intel processor</p>
+            <span class="dl-name">darwin-x64.zip</span>
+          </a>
+          <a class="card dl-file" data-asset="linux-arm64.tar.gz" href="{{ releases }}">
+            <h3>Raspberry Pi</h3>
+            <p>Pi 4 or 5, 64-bit Raspberry Pi OS</p>
+            <span class="dl-name">linux-arm64.tar.gz</span>
+          </a>
+          <a class="card dl-file" data-asset="linux-x64.tar.gz" href="{{ releases }}">
+            <h3>Linux PC</h3>
+            <p>64-bit Intel or AMD</p>
+            <span class="dl-name">linux-x64.tar.gz</span>
+          </a>
+          <a class="card dl-file" data-asset="source.tar.gz" href="{{ releases }}">
+            <h3>Source code</h3>
+            <p>Build it yourself with Node</p>
+            <span class="dl-name">source.tar.gz</span>
+          </a>
+        </div>
+        <p class="dl-small">To check a download, compare its SHA-256 with the line in <a id="dl-sums" href="{{ releases }}">SHA256SUMS</a>: <code>certutil -hashfile &lt;file&gt; SHA256</code> on Windows, <code>shasum -a 256 &lt;file&gt;</code> on a Mac, <code>sha256sum &lt;file&gt;</code> on Linux. <a id="dl-notes" href="{{ releases }}">Release notes and older versions</a> are on GitHub.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Next steps</h2>
+        <p class="lead">The guides on docs.axti.me walk you through the first start.</p>
+        <div class="ways">
+          <a class="card way" href="https://docs.axti.me/quick-start">
+            <h3>Quick start</h3>
+            <p>Start it on Windows, Mac or Linux, set up your club and connect phones.</p>
+            <span class="go">Read the guide →</span>
+          </a>
+          <a class="card way" href="https://docs.axti.me/raspberry-pi">
+            <h3>Raspberry Pi</h3>
+            <p>Every step from a blank Pi to RM starting on its own at power on.</p>
+            <span class="go">Set up a Pi →</span>
+          </a>
+          <a class="card way" href="https://docs.axti.me/upgrading">
+            <h3>Upgrading</h3>
+            <p>Move to a newer version and keep your data. Coming from RM 2.x? See <em>Moving from RM 2.x</em> there.</p>
+            <span class="go">Upgrade RM →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ '/download.js' | relative_url }}" defer></script>

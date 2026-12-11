@@ -151,6 +151,11 @@ a.way:hover, button.way:hover { border-color: rgba(247,148,29,.6); transform: tr
   font-weight: 600;
 }
 
+/* Questions and answers (home page, from _data/faq.yml) */
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.faq h3 { font-size: 18px; }
+.faq p { font-size: 16px; }
+
 .closer { text-align: center; padding: 96px 0; }
 .closer h2 { font-size: clamp(30px, 4.5vw, 44px); max-width: 18ch; margin: 0 auto 16px; line-height: 1.1; }
 .closer p { color: var(--muted); max-width: 48ch; margin: 0 auto 32px; }
@@ -171,7 +176,7 @@ footer img { height: 22px; width: auto; display: block; opacity: .8; }
 }
 @media (max-width: 600px) {
   .site-header { height: 80px; }
-  .announce, .features, .ways, .donate { grid-template-columns: 1fr; }
+  .announce, .features, .ways, .donate, .faq { grid-template-columns: 1fr; }
   .donate { padding: 26px; }
   .hero { padding: 40px 0 64px; }
   section { padding: 56px 0; }

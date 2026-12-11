@@ -1,0 +1,59 @@
+{%- comment -%}
+  Structured data (JSON-LD) that tells search engines and AI assistants what
+  AXti.me is. Every page gets the organization and website; the home page adds
+  the RM program and its questions and answers (from _data/faq.yml). Only
+  state facts that are on the site or in the docs.
+{%- endcomment -%}
+{%- assign site_url = site.url | append: site.baseurl -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ site_url }}/#organization",
+      "name": "AXti.me",
+      "url": "{{ site_url }}/",
+      "logo": "{{ '/media/apple-touch-icon.png' | absolute_url }}",
+      "sameAs": ["https://github.com/AXtime"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site_url }}/#website",
+      "name": "AXti.me",
+      "url": "{{ site_url }}/",
+      "publisher": { "@id": "{{ site_url }}/#organization" }
+    }
+    {%- if page.url == '/' -%},
+    {
+      "@type": "SoftwareApplication",
+      "@id": "{{ site_url }}/#rm",
+      "name": "AXti.me RM",
+      "description": {{ page.description | jsonify }},
+      "url": "{{ site_url }}/",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Windows, macOS, Linux, Raspberry Pi OS",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "downloadUrl": "https://github.com/AXtime/axtime-rm/releases",
+      "softwareHelp": { "@type": "WebSite", "url": "https://docs.axti.me/" },
+      "publisher": { "@id": "{{ site_url }}/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "{{ site_url }}/#faq",
+      "mainEntity": [
+        {%- for item in site.data.faq -%}
+        {
+          "@type": "Question",
+          "name": {{ item.q | jsonify }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | strip_html | normalize_whitespace | strip | jsonify }} }
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+    {%- endif %}
+  ]
+}
+</script>

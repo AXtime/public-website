@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "AXti.me — Autocross event management, now open source"
-description: "AXti.me RM has been rewritten from the ground up and is now open source. Registration, timing and realtime live results for autocross events."
+title: "AXti.me RM: free, open-source autocross timing and results"
+description: "Free, open-source registration, timing and live results software for autocross events. Runs offline on a laptop or Raspberry Pi; phones on the event Wi-Fi follow live results."
 ---
   <main>
     <div class="hero wrap">
@@ -122,6 +122,21 @@ description: "AXti.me RM has been rewritten from the ground up and is now open s
             <h3>Runs anywhere</h3>
             <p>Lightweight and fast, on Windows, macOS and Linux, with any device on the network.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>Questions and answers</h2>
+        <p class="lead">The short version. The <a href="https://docs.axti.me">docs</a> have the details.</p>
+        <div class="faq">
+          {%- for item in site.data.faq %}
+          <div class="card">
+            <h3>{{ item.q }}</h3>
+            <p>{{ item.a }}</p>
+          </div>
+          {%- endfor %}
         </div>
       </div>
     </section>

@@ -1,0 +1,40 @@
+# AXti.me
+
+> AXti.me RM is free, open-source registration, timing and live results software for autocross (solo) events. It runs offline on one laptop or Raspberry Pi at the event, and every phone on the event Wi-Fi can follow live results. RM 3 is a full rewrite of AXti.me RM 2.x (used by clubs from 2014) and is in alpha testing.
+
+Key facts:
+
+- Cost: free. No subscriptions, per-event fees or paid edition. License: GNU AGPL-3.0-only.
+- Runs on: Windows 10 or 11 (64-bit), macOS (Apple silicon and Intel), Raspberry Pi 4 or 5 (64-bit Raspberry Pi OS) and Linux PCs, as a single download with no database to install. Other devices use it from a web browser on the local network.
+- Internet: not needed at the event. Publishing results online at live.axti.me is optional.
+- Timing hardware: JaCircuits Normal and JaCircuits Chrono interfaces and Race America TLink sensors over a serial cable; a Manual Timer screen times runs from a phone without hardware.
+- Event-day roles: registration and check-in, tech inspection, worker check-in, Car Queuer, Cone Counter and Time Keeper, each with its own screen.
+- Results: class, PAX and overall results, top times of the day, announcer and big-screen views, season points with drops, and exports.
+- Moving from RM 2: RM 3 imports RM 2.x backups (2.1 to 2.3.7) with members, seasons and every event's runs.
+- Status: RM 3 is in alpha testing. Clubs should keep RM 2 for race day for now.
+
+## Website
+
+- [Home](https://axti.me/): what RM 3 is, what's new, how to get involved, questions and answers
+- [Mission and values](https://axti.me/mission.html): why RM exists and the promises behind it (free forever, no internet required, your data stays yours)
+
+## Docs
+
+- [Docs home](https://docs.axti.me/): all guides, with search
+- [Quick start](https://docs.axti.me/quick-start): download, start, set up, connect phones
+- [Features by screen](https://docs.axti.me/features): everything RM does, screen by screen for each event-day role
+- [Raspberry Pi](https://docs.axti.me/raspberry-pi): from an empty Pi to RM starting at boot
+- [Event-day network](https://docs.axti.me/event-network): the Wi-Fi the timing computer and phones share
+- [Timing hardware](https://docs.axti.me/timing-hardware): which timers work and how to connect them
+- [Moving from RM 2.x](https://docs.axti.me/moving-from-rm2): importing an RM 2 backup
+- [Backup and restore](https://docs.axti.me/backup-restore) and [Upgrading](https://docs.axti.me/upgrading)
+
+## Source and downloads
+
+- [Source code on GitHub](https://github.com/AXtime/axtime-rm): issues, pull requests and the contributor guide
+- [Releases](https://github.com/AXtime/axtime-rm/releases): downloads for Windows, Mac, Raspberry Pi and Linux
+- [License (AGPL-3.0)](https://github.com/AXtime/axtime-rm/blob/main/LICENSE)
+
+## Optional
+
+- [Live results](https://live.axti.me): the optional online companion where clubs can publish results for anyone to follow

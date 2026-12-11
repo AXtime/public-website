@@ -5,11 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title }}</title>
   <meta name="description" content="{{ page.description }}">
+  {%- comment -%}
+    Search and sharing: one canonical address per page (https://axti.me, not
+    www), and the title, description and share image that link previews in
+    chat apps and social sites show. A page can set image: in its front matter
+    (a 1200 x 630 PNG under /media/) to use its own share image.
+  {%- endcomment %}
+  {%- assign canonical = page.url | absolute_url | replace: '/index.html', '/' %}
+  {%- assign share_image = page.image | default: '/media/axtime-share.png' | absolute_url %}
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="theme-color" content="#111214">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AXti.me">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ share_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AXti.me: registration, timing and live results for autocross. Free and open source, runs offline on a laptop or Raspberry Pi.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="sitemap" type="application/xml" href="{{ '/sitemap.xml' | relative_url }}">
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/media/favicon-32x32.png' | relative_url }}">
   <link rel="icon" type="image/png" sizes="16x16" href="{{ '/media/favicon-16x16.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/media/apple-touch-icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+{% include structured-data.html %}
 </head>
 <body>
 {% include header.html %}

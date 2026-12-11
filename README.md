@@ -9,6 +9,8 @@ The [axti.me](https://axti.me) website. GitHub Pages builds it with Jekyll from 
 - `_includes/header.html`, `_includes/footer.html`: the one shared header and footer. Change the menu here, not in a page.
 - `style.css`: all styles.
 
+Every page loads Cloudflare Web Analytics (cookieless page-view counts) from `_layouts/default.html`. The token in it is public; a page that doesn't use the default layout isn't counted.
+
 A new page starts with front matter like the existing pages:
 
 ```

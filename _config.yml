@@ -1,0 +1,9 @@
+# GitHub Pages builds this site with Jekyll straight from the main branch.
+# Jekyll only puts the shared header and footer (_includes/) into each page;
+# there is no theme and no plugins.
+title: AXti.me
+url: https://axti.me
+baseurl: ''
+exclude:
+  - README.md
+  - .gitignore

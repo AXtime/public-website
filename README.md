@@ -1,5 +1,7 @@
 # public-website
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/AXtime/public-website/badge)](https://scorecard.dev/viewer/?uri=github.com/AXtime/public-website)
+
 The [axti.me](https://axti.me) website. GitHub Pages builds it with Jekyll from the `main` branch.
 
 - `index.html`, `mission.html`: the pages (the part between the header and footer).

@@ -49,7 +49,22 @@
     return channels;
   }
 
-  /** Which build fits this computer, or null for a phone or tablet. */
+  /** The CPU architecture ('arm' or 'x86') where the browser says (Chromium only), else ''. */
+  async function architecture() {
+    try {
+      const uaData = navigator.userAgentData;
+      if (uaData && uaData.getHighEntropyValues) {
+        return (await uaData.getHighEntropyValues(['architecture'])).architecture || '';
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  /**
+   * Which build fits this computer: { key, alt, sure }. When the browser can't tell
+   * which of two builds fits (Mac: Apple silicon or Intel; Linux: Pi or PC), sure is
+   * false and the page offers both equally. Null for a phone or tablet.
+   */
   async function detectBuild() {
     const uaData = navigator.userAgentData;
     const ua = navigator.userAgent;
@@ -57,22 +72,21 @@
     if (/iPhone|iPad|iPod|Android/i.test(ua) || (uaData && uaData.mobile)) return null;
     // iPadOS reports itself as a Mac; a touch screen gives it away.
     if (/Mac/i.test(platform) && navigator.maxTouchPoints > 1) return null;
-    if (/Win/i.test(platform)) return { key: 'win' };
+    if (/Win/i.test(platform)) return { key: 'win', sure: true };
+    const arch = await architecture();
     if (/Mac/i.test(platform)) {
-      // Only Chromium browsers can say Intel or Apple silicon; most Macs sold since
-      // 2020 are Apple silicon, so that's the default with Intel offered beside it.
-      try {
-        if (uaData && uaData.getHighEntropyValues) {
-          const { architecture } = await uaData.getHighEntropyValues(['architecture']);
-          if (architecture === 'x86') return { key: 'macIntel', alt: 'macArm' };
-          if (architecture === 'arm') return { key: 'macArm', alt: 'macIntel' };
-        }
-      } catch (e) {}
-      return { key: 'macArm', alt: 'macIntel' };
+      if (arch === 'x86') return { key: 'macIntel', alt: 'macArm', sure: true };
+      if (arch === 'arm') return { key: 'macArm', alt: 'macIntel', sure: true };
+      // Safari and Firefox don't say; Intel Macs report the same as Apple silicon.
+      return { key: 'macArm', alt: 'macIntel', sure: false };
     }
     if (/Linux|X11|CrOS/i.test(platform + ua)) {
-      if (/aarch64|arm/i.test(platform + ua)) return { key: 'pi', alt: 'linux' };
-      return { key: 'linux', alt: 'pi' };
+      if (arch === 'arm') return { key: 'pi', alt: 'linux', sure: true };
+      if (arch === 'x86') return { key: 'linux', alt: 'pi', sure: true };
+      // Chromium on a Pi reports "Linux x86_64" in its user agent, so the user agent
+      // can only prove arm, never x86.
+      if (/aarch64|arm/i.test(platform + ua)) return { key: 'pi', alt: 'linux', sure: true };
+      return { key: 'linux', alt: 'pi', sure: false };
     }
     return null;
   }
@@ -112,7 +126,9 @@
     }
 
     const main = pick && findAsset(release, BUILDS[pick.key].asset);
+    const alt = pick && pick.alt && findAsset(release, BUILDS[pick.alt].asset);
     $('dl-alt').hidden = true;
+    $('dl-second').hidden = true;
     if (!main) {
       $('dl-title').textContent = 'Download it on your computer';
       $('dl-hint').textContent =
@@ -122,12 +138,25 @@
       return;
     }
     const build = BUILDS[pick.key];
+    if (!pick.sure && alt) {
+      // Two builds could fit and the browser can't say which: offer both equally.
+      const isMac = pick.key.startsWith('mac');
+      $('dl-title').textContent = isMac ? 'For Mac' : 'For Linux';
+      $('dl-hint').textContent = isMac
+        ? 'Not sure which? Apple menu → About This Mac lists a Chip (Apple silicon) or an Intel Processor.'
+        : 'Pick the build for your computer: a Raspberry Pi 4 or 5, or a 64-bit Intel or AMD PC.';
+      $('dl-main').textContent = build.label;
+      $('dl-main').href = main.url;
+      $('dl-second').textContent = BUILDS[pick.alt].label;
+      $('dl-second').href = alt.url;
+      $('dl-second').hidden = false;
+      return;
+    }
     $('dl-title').textContent = `For ${build.label}`;
     $('dl-hint').textContent = `${main.name} · ${sizeText(main.size)}`;
     $('dl-main').textContent = `Download for ${build.label}`;
     $('dl-main').href = main.url;
     document.querySelector(`.dl-file[data-asset="${build.asset}"]`)?.classList.add('dl-match');
-    const alt = pick.alt && findAsset(release, BUILDS[pick.alt].asset);
     if (alt) {
       $('dl-alt').textContent = `Or ${BUILDS[pick.alt].label}`;
       $('dl-alt').href = alt.url;

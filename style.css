@@ -9,6 +9,7 @@
   --max: 1040px;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -220,7 +221,7 @@ footer img { height: 22px; width: auto; display: block; opacity: .8; }
   letter-spacing: .06em;
   text-transform: uppercase;
 }
-.dl-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; flex: none; }
+.dl-actions { display: flex; flex-direction: column; align-items: stretch; text-align: center; gap: 10px; flex: none; }
 .dl-alt { font-size: 15px; }
 .dl-warn { margin: 16px 0 0; color: var(--muted); font-size: 15px; }
 .dl-warn strong { color: var(--text); }

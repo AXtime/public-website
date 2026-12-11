@@ -159,12 +159,17 @@ footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted)
 footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 footer img { height: 22px; width: auto; display: block; opacity: .8; }
 
-@media (max-width: 860px) {
+/* Hide the in-page links first, so the logo keeps its size as the menu grows. */
+@media (max-width: 1000px) {
   .site-header nav .nav-wide { display: none; }
+}
+@media (max-width: 720px) {
+  .site-header nav .nav-mid { display: none; }
+}
+@media (max-width: 860px) {
   .features, .ways { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
-  .site-header nav .nav-mid { display: none; }
   .site-header { height: 80px; }
   .announce, .features, .ways, .donate { grid-template-columns: 1fr; }
   .donate { padding: 26px; }

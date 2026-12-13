@@ -15,6 +15,32 @@ description: "Free, open-source registration, timing and live results software f
       </div>
     </div>
 
+    <section id="see-it" class="see-it">
+      <div class="wrap">
+        <h2>See it on event day</h2>
+        <p class="lead">A car finishes, and the Time Keeper laptop, the cone counter's phone and every driver's results page update together. This is the demo club running on its own demo timer: every name is made up.</p>
+        <figure class="video">
+          <video src="{{ '/media/event-day.mp4' | relative_url }}" poster="{{ '/media/event-day-poster.webp' | relative_url }}" width="1600" height="660" autoplay muted loop playsinline controls preload="metadata" aria-describedby="video-caption"></video>
+          <figcaption id="video-caption">40 seconds, no sound. Left to right: Time Keeper on a laptop, Cone Counter on a phone, live results on a spectator's phone.</figcaption>
+        </figure>
+        <div class="shots">
+          <figure>
+            <img src="{{ '/media/screens/registration.webp' | relative_url }}" alt="The Registration screen: a register panel beside the list of drivers with paid and check-in columns." width="1600" height="1000" loading="lazy">
+            <figcaption><strong>Registration.</strong> Sign drivers up, check them in and print QR car labels.</figcaption>
+          </figure>
+          <figure>
+            <img src="{{ '/media/screens/announcer.webp' | relative_url }}" alt="The Announcer screen: top times of the day, the last finish with places gained, and the cars on course." width="1600" height="938" loading="lazy">
+            <figcaption><strong>Announcer.</strong> Every finish with places gained, and who is on course.</figcaption>
+          </figure>
+          <figure>
+            <img src="{{ '/media/screens/timer-display.webp' | relative_url }}" alt="The timer display on a TV: the last finish in huge type, with cars on course and up next." width="1600" height="900" loading="lazy">
+            <figcaption><strong>Timer display.</strong> The last finish in huge type, for a TV in the paddock.</figcaption>
+          </figure>
+        </div>
+        <p class="more"><a href="{{ '/features.html' | relative_url }}">See every screen →</a></p>
+      </div>
+    </section>
+
     <section id="whats-new">
       <div class="wrap">
         <h2>What's new</h2>
@@ -51,19 +77,19 @@ description: "Free, open-source registration, timing and live results software f
           <p class="lead">RM is built by people who run autocross events, for people who run autocross events. Every star, bug report and idea helps it get better for every club.</p>
         </div>
         <div class="ways">
-          <a class="card way" href="https://github.com/AXtime/axtime-rm">
+          <a class="card way" href="https://github.com/AXtime/axtime-rm" target="_blank" rel="noopener">
             <div class="icon">⭐</div>
             <h3>Star and watch</h3>
-            <p>Show your support and get notified the moment the code and first release land.</p>
+            <p>Show your support, and get notified when a new version comes out.</p>
             <span class="go">Star on GitHub →</span>
           </a>
-          <a class="card way" href="https://github.com/AXtime/axtime-rm/issues">
+          <a class="card way" href="https://github.com/AXtime/axtime-rm/issues" target="_blank" rel="noopener">
             <div class="icon">💡</div>
             <h3>Share ideas and issues</h3>
             <p>Tell us what your events need, what slowed you down in RM 2.x, and what you'd change.</p>
             <span class="go">Open an issue →</span>
           </a>
-          <a class="card way" href="https://github.com/AXtime/axtime-rm">
+          <a class="card way" href="https://github.com/AXtime/axtime-rm" target="_blank" rel="noopener">
             <div class="icon">🛠️</div>
             <h3>Contribute code</h3>
             <p>Fix a bug, build a feature or improve the docs. Pull requests are welcome.</p>
@@ -79,6 +105,12 @@ description: "Free, open-source registration, timing and live results software f
             <h3>Test early builds</h3>
             <p>Try new versions at practice events and tell us what breaks before race day does.</p>
           </div>
+          <a class="card way" href="https://github.com/AXtime/axtime-rm/discussions" target="_blank" rel="noopener">
+            <div class="icon">💬</div>
+            <h3>Join the discussion</h3>
+            <p>Ask questions, swap event-day tips and talk through ideas with other clubs.</p>
+            <span class="go">Open Discussions →</span>
+          </a>
           <button class="card way" type="button" id="share">
             <div class="icon">📣</div>
             <h3>Spread the word</h3>
@@ -89,14 +121,15 @@ description: "Free, open-source registration, timing and live results software f
         <div class="donate" id="donate">
           <div>
             <div class="icon" style="font-size:26px;margin-bottom:14px">🧡</div>
-            <h3>Donate to keep it running</h3>
-            <p>RM is free, and we want to keep it that way. Donations pay for the services every club relies on, so no one has to cover them out of pocket.</p>
-            <span class="soon">Donation options coming soon</span>
+            <h3>Sponsor AXti.me</h3>
+            <p>RM is free, and we want to keep it that way. Sponsors will pay for the services every club relies on, with no strings attached, so no one has to cover them out of pocket.</p>
+            <a class="soon" href="{{ '/sponsor.html' | relative_url }}" style="text-decoration:none">Sponsorship coming soon →</a>
           </div>
           <ul>
             <li>The public Live Results server</li>
             <li>Automated builds, tests and releases</li>
-            <li>Hosting and domains</li>
+            <li>Hosting, storage, domains, etc.</li>
+            <li>AI credits for development</li>
           </ul>
         </div>
       </div>
@@ -124,6 +157,7 @@ description: "Free, open-source registration, timing and live results software f
             <p>Lightweight and fast, on Windows, macOS and Linux, with any device on the network.</p>
           </div>
         </div>
+        <p class="more"><a href="{{ '/features.html' | relative_url }}">Every feature, screen by screen →</a></p>
       </div>
     </section>
 
@@ -145,7 +179,7 @@ description: "Free, open-source registration, timing and live results software f
     <section class="closer">
       <div class="wrap">
         <h2>Help build <span style="color:var(--orange)">the next RM.</span></h2>
-        <p>It's open source and community-driven now. Star the repo, share your ideas, bring a friend from your club, and chip in when donations open.</p>
+        <p>It's open source and community-driven now. Star the repo, share your ideas, bring a friend from your club, and sponsor it when sponsorship opens.</p>
         <div class="ctas">
           <a class="btn primary" href="https://github.com/AXtime/axtime-rm">Star on GitHub</a>
           <a class="btn" href="https://github.com/AXtime/axtime-rm/issues">Share an idea</a>

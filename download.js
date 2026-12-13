@@ -112,7 +112,6 @@
     $('dl-all-version').textContent = `version ${version}`;
     $('dl-pre').hidden = !release.prerelease;
     $('dl-warn').hidden = !release.prerelease;
-    $('dl-notes').href = release.url;
     const sums = release.assets.find((a) => a.name === 'SHA256SUMS');
     $('dl-sums').href = sums ? sums.url : release.url;
 

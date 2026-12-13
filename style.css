@@ -314,3 +314,37 @@ figcaption strong { color: var(--text); }
 .prose ul.plain strong { color: var(--text); }
 .prose a { color: var(--orange); }
 .prose h2 { margin-bottom: 14px; }
+
+/* Roadmap page */
+.roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+.road-col { display: grid; gap: 16px; }
+.road-head { display: flex; align-items: center; gap: 10px; }
+.road-head h2 { margin: 0; font-size: 24px; }
+.road-dot { width: 12px; height: 12px; border-radius: 50%; }
+.road-dot.now { background: var(--orange); box-shadow: 0 0 0 4px rgba(247,148,29,.25); }
+.road-dot.next { background: var(--orange-2); opacity: .7; }
+.road-dot.later { border: 2px solid var(--muted); }
+.road-sub { margin: -8px 0 0; color: var(--muted); font-size: 15px; }
+.road-col .card { padding: 22px; }
+.road-col .card h3 { font-size: 18px; }
+.road-col .card p { font-size: 15px; }
+.road-col .card p + p { margin-top: 10px; }
+.road-col .card a { font-weight: 600; text-decoration: none; }
+@media (max-width: 860px) { .roadmap { grid-template-columns: 1fr; } }
+
+/* Release notes page */
+.releases { max-width: 820px; display: grid; gap: 16px; }
+#release-list { display: grid; gap: 16px; }
+.release { padding: 0; }
+.release summary { cursor: pointer; list-style: none; padding: 22px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
+.release summary::-webkit-details-marker { display: none; }
+.release summary::before { content: "▸"; color: var(--orange); margin-right: 4px; }
+.release[open] summary::before { content: "▾"; }
+.release-title { font-size: 20px; font-weight: 700; flex: 1; }
+.release-body { padding: 0 28px 24px; color: var(--muted); font-size: 16px; overflow-wrap: anywhere; }
+.release-body h3 { color: var(--text); font-size: 17px; margin: 22px 0 8px; }
+.release-body ul { padding-left: 20px; margin: 0; }
+.release-body li { margin: 6px 0; }
+.release-body strong { color: var(--text); }
+.release-link { margin: 20px 0 0; font-weight: 600; font-size: 15px; }
+.release-link a { text-decoration: none; }

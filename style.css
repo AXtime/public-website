@@ -311,6 +311,6 @@ figcaption strong { color: var(--text); }
 /* Privacy page */
 .prose ul.plain { color: var(--muted); padding-left: 20px; margin: 0 0 16px; }
 .prose ul.plain li { margin: 8px 0; }
-.prose ul.plain strong, .prose a { color: inherit; }
+.prose ul.plain strong { color: var(--text); }
 .prose a { color: var(--orange); }
 .prose h2 { margin-bottom: 14px; }

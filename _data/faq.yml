@@ -25,8 +25,8 @@
 - q: Which timing hardware does it work with?
   a: >-
     Timers that use the JaCircuits Normal or JaCircuits Chrono interface, and Race America TLink
-    sensors, over a serial (USB-to-serial) cable. We recommend a FarmTek Polaris set to JAC Chrono;
-    JA Circuits timers and the Race America AC4 work too. Without a timer, the Manual Timer screen
+    sensors, over a serial (USB-to-serial) cable. That includes FarmTek Polaris and JA Circuits
+    timers and the Race America AC4. Without a timer, the Manual Timer screen
     times runs from a phone. See <a href="https://axti.me/timing-hardware.html">Timing hardware</a>.
 - q: Can my club move over from RM 2?
   a: >-

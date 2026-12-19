@@ -1,92 +1,96 @@
 ---
 layout: default
 title: "Timing hardware for autocross — AXti.me RM"
-description: "The timers that work with AXti.me RM: FarmTek Polaris, our recommended timer, set to JAC Chrono, plus JA Circuits, Race America TLink and AC4, any timer with JaCircuits output, and a phone with no timer at all."
+description: "The timers that work with AXti.me RM and how to set each up: FarmTek Polaris, JA Circuits, Race America TLink and AC4, other timers with JaCircuits output, or a phone with no timer at all."
 ---
   <main>
     <div class="page-hero wrap">
       <span class="badge">Timing hardware</span>
-      <h1>The timer we recommend, and the others that work.</h1>
-      <p>RM reads a timer over a USB-to-serial cable and puts each time on the right car by itself. Here's what we'd buy, why, and everything else RM can talk to.</p>
+      <h1>The timers that work with RM.</h1>
+      <p>RM reads a timer over a USB-to-serial cable and puts each time on the right car by itself. These are the timers it supports today, and how to set each one up.</p>
     </div>
 
     <section class="hw-top">
       <div class="wrap">
-        <div class="hw-pick">
-          <div>
-            <span class="badge card-badge">Recommended</span>
-            <h2>FarmTek Polaris</h2>
-            <p>FarmTek's motor sports kit is the Polaris timing console with wireless electric eyes, tripods and a carrying case. It's what we recommend to clubs buying a timer: there are no cables to run across the course, it runs on ordinary batteries, it's reliable all day, and FarmTek is a supportive vendor that answers the phone.</p>
-            <p class="hw-actions">
-              <a class="btn primary" href="https://farmtek.net/motor_sports.html" target="_blank" rel="noopener">See it on FarmTek's site</a>
-              <a class="btn" href="#set-up">Set it up with RM</a>
-            </p>
+        <div class="feature-cards">
+          <div class="card">
+            <h3>FarmTek Polaris</h3>
+            <p>A timing console with wireless, battery-powered electric eyes (no cables or power connections to the eyes), a 200 foot beam range, and an autocross mode that times up to seven cars on course. Extra pairs of eyes add splits.</p>
+            <p><strong>Set the Polaris to:</strong> JAC Chrono (or JAC Normal)<br><strong>RM interface:</strong> JaCircuits Chrono (or Normal)<br><strong>Cable:</strong> FarmTek's computer interface cable</p>
+            <p><a href="https://farmtek.net/motor_sports.html" target="_blank" rel="noopener">FarmTek →</a></p>
           </div>
-          <ul class="hw-why">
-            <li>Wire-free start and finish eyes</li>
-            <li>Plain batteries, nothing to plug in</li>
-            <li>Reliable through-beam eyes</li>
-            <li>Up to seven cars on course</li>
-            <li>A supportive, family-run vendor</li>
-          </ul>
+          <div class="card">
+            <h3>JA Circuits</h3>
+            <p>JA Circuits timers in Normal mode (finished times only) or Chrono mode (starts, finishes, splits and the timer's reset buttons). RM's two JaCircuits interfaces are named after these modes.</p>
+            <p><strong>Set the timer to:</strong> Chrono (or Normal)<br><strong>RM interface:</strong> JaCircuits Chrono (or Normal)</p>
+          </div>
+          <div class="card">
+            <h3>Race America TLink</h3>
+            <p>TLink start and finish sensors. RM reads them directly, with each sensor's battery level and errors on the Hardware page and the Time Keeper's timer badge.</p>
+            <p><strong>RM interface:</strong> TLink Direct</p>
+            <p><a href="https://www.raceamerica.com/" target="_blank" rel="noopener">Race America →</a></p>
+          </div>
+          <div class="card">
+            <h3>Race America AC4</h3>
+            <p>The AC4's standard output, which sends finished times only.</p>
+            <p><strong>RM interface:</strong> JaCircuits Normal</p>
+            <p><a href="https://www.raceamerica.com/" target="_blank" rel="noopener">Race America →</a></p>
+          </div>
+          <div class="card">
+            <h3>Other JaCircuits-compatible timers</h3>
+            <p>A timer that can send JaCircuits Chrono or JaCircuits Normal output over a serial cable should work the same way.</p>
+            <p><strong>RM interface:</strong> JaCircuits Chrono or Normal, to match the timer</p>
+          </div>
+          <div class="card">
+            <h3>No timer</h3>
+            <p>The Manual Timer screen times runs from a phone at the start and a phone at the finish, for practice days and small events.</p>
+            <p><a href="https://docs.axti.me/features#manual-timer">Manual Timer in the docs →</a></p>
+          </div>
         </div>
-        <p class="hw-note">FarmTek is shown here with their permission. AXti.me recommends it because we think it's the best timer for clubs. If FarmTek ever sponsors AXti.me, we'll say so on this page.</p>
+        <p class="hw-note">Product details come from each maker's own site and manuals, and FarmTek's are shown with their permission. Timers are listed in alphabetical order, and listing one isn't an endorsement.</p>
       </div>
     </section>
 
-    <section>
+    <section class="hw-setup">
       <div class="wrap">
-        <h2>Why we recommend it</h2>
-        <p class="lead">A club timer gets set up in a parking lot by whoever showed up first. These are the things that make that easy.</p>
-        <div class="feature-cards hw-cards">
+        <h2>Which interface to choose</h2>
+        <div class="feature-cards">
           <div class="card">
-            <h3>No wires</h3>
-            <p>The electric eyes talk to the console wirelessly, so there's no cable to run to the start or finish and nothing for a car to drive over. Set up and tear down take minutes, and the whole kit, tripods included, packs into one case.</p>
+            <h3>JaCircuits Chrono</h3>
+            <p>The timer sends every start, finish and split, and its reset buttons. RM tracks each car on course, so the Time Keeper sees them move and a false finish can be put right.</p>
           </div>
           <div class="card">
-            <h3>Simple batteries</h3>
-            <p>The eyes and the console run on batteries, with no power connections at all, so there's no generator, extension cord or charging the night before. The kit comes with batteries for everything.</p>
+            <h3>JaCircuits Normal</h3>
+            <p>The timer sends only finished times. Each one goes to the next car in the queue, in order.</p>
           </div>
           <div class="card">
-            <h3>Reliable</h3>
-            <p>Through-beam eyes don't care about a car's color or shine, and they're easy to aim by eye. With a 200 foot range they can sit well off course, out of the way of a car that spins.</p>
-          </div>
-          <div class="card">
-            <h3>A supportive vendor</h3>
-            <p>FarmTek is family owned, has made timers in the USA for over 40 years, and a real person answers the phone. That matters when something's not right on race morning.</p>
-          </div>
-          <div class="card">
-            <h3>Built for autocross</h3>
-            <p>Autocross mode times up to seven cars on course at once, with no reset between runs. Extra pairs of eyes add split times, and FarmTek sells spectator scoreboards too.</p>
-          </div>
-          <div class="card">
-            <h3>Works with RM's best mode</h3>
-            <p>Set to JAC Chrono, the Polaris sends every start, finish and split, so RM tracks each car on course and the Time Keeper sees them move.</p>
+            <h3>TLink Direct</h3>
+            <p>For Race America TLink sensors: starts and finishes, plus battery levels and sensor errors.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="set-up" class="hw-setup">
+    <section id="set-up">
       <div class="wrap">
-        <h2>Set up a FarmTek Polaris with RM</h2>
-        <p class="lead">About ten minutes, once. After that RM finds the timer by itself each time.</p>
+        <h2>Connect a timer to RM</h2>
+        <p class="lead">The same four steps for every timer. After the first time, RM finds the timer by itself.</p>
         <ol class="hw-steps">
           <li>
-            <h3>Get FarmTek's computer interface cable</h3>
-            <p>It connects the Polaris to a serial port, and comes with a short USB adapter for computers that don't have one, which today is nearly all of them. Plug it in before you start RM.</p>
+            <h3>Plug in the timer's cable</h3>
+            <p>Timers connect over a serial cable. Most computers today need a USB-to-serial adapter, which some timer makers include with their cable. Plug it in before you start RM.</p>
           </li>
           <li>
-            <h3>Set the Polaris interface type to JAC Chrono</h3>
-            <p>In the Polaris setup, choose <strong>JAC Chrono</strong> as the interface type. It sends starts, finishes, splits and the console's reset buttons. JAC Normal works too, but sends only finished times. FarmTek's <a href="https://farmtek.net/download/bpolegro_polaris/Autocross.pdf" target="_blank" rel="noopener">autocross manual (PDF)</a> shows where the setting is.</p>
+            <h3>Set the timer's output</h3>
+            <p>If the timer has more than one output mode, choose the one that matches the interface you'll pick in RM, as listed above. The timer's manual shows where the setting is.</p>
           </li>
           <li>
             <h3>Choose the timer in RM</h3>
-            <p>On <strong>Server settings → Timer</strong> (or an event's Hardware page), turn the timer on, pick the <strong>JaCircuits Chrono</strong> interface and the cable's port, and leave the speed at 9600.</p>
+            <p>On <strong>Server settings → Timer</strong> (or an event's Hardware page), turn the timer on, pick the interface and the cable's port, and leave the speed at 9600 unless the timer was changed.</p>
           </li>
           <li>
-            <h3>Make the event live and break the beam</h3>
-            <p>Times only go to the live event. Walk through the start eyes and watch the car appear on course in the Time Keeper, whose timer badge shows the connection.</p>
+            <h3>Make the event live and test it</h3>
+            <p>Times only go to the live event. Break the start beam and watch a car appear on course in the Time Keeper, whose timer badge shows the connection.</p>
           </li>
         </ol>
         <p class="need-links"><a href="https://docs.axti.me/timing-hardware">Timing hardware in the docs →</a></p>
@@ -95,35 +99,9 @@ description: "The timers that work with AXti.me RM: FarmTek Polaris, our recomme
 
     <section>
       <div class="wrap">
-        <h2>Other timers that work</h2>
-        <p class="lead">RM also works with these. They're listed so you know they're supported, not as recommendations.</p>
-        <div class="feature-cards">
-          <div class="card">
-            <h3>JA Circuits</h3>
-            <p>Its timers in Normal mode (finished times only) or Chrono mode (starts, finishes, splits and resets). Choose the matching JaCircuits interface in RM.</p>
-          </div>
-          <div class="card">
-            <h3>Race America TLink</h3>
-            <p>TLink start and finish sensors, with RM's TLink Direct interface. RM shows each sensor's battery level and errors.</p>
-          </div>
-          <div class="card">
-            <h3>Race America AC4</h3>
-            <p>Its standard output, read with RM's JaCircuits Normal interface (finished times only).</p>
-          </div>
-          <div class="card">
-            <h3>Any JaCircuits-compatible timer</h3>
-            <p>A timer that can send JaCircuits Chrono or JaCircuits Normal output over a serial cable should work the same way.</p>
-          </div>
-          <div class="card">
-            <h3>No timer at all</h3>
-            <p>The Manual Timer screen times runs from a phone at the start and a phone at the finish. It's fine for practice days and small events.</p>
-          </div>
-          <div class="card">
-            <h3>Yours isn't listed?</h3>
-            <p>RM's Timer test page records exactly what a timer sends. Send the recording to the developers and they can add it.</p>
-            <p><a href="https://docs.axti.me/timer-capture">Help us support your timer →</a></p>
-          </div>
-        </div>
+        <h2>Timer not listed?</h2>
+        <p class="lead" style="margin-bottom:20px">RM's Timer test page records exactly what a timer sends. Send the recording to the developers and they can add support for it.</p>
+        <a class="btn" href="https://docs.axti.me/timer-capture">Help us support your timer</a>
       </div>
     </section>
 

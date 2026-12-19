@@ -390,23 +390,7 @@ figcaption strong { color: var(--text); }
 
 /* Timing hardware page */
 .hw-top { border-top: 0; padding-top: 0; }
-.hw-pick {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 36px;
-  align-items: center;
-  padding: 40px;
-  border-radius: 16px;
-  border: 1px solid rgba(247,148,29,.45);
-  background: linear-gradient(135deg, rgba(247,148,29,.12), rgba(242,101,34,.04)), var(--surface);
-}
-.hw-pick h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 36px); }
-.hw-pick p { margin: 0 0 16px; color: var(--muted); }
-.hw-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0 !important; }
-.hw-why { margin: 0; padding: 0; list-style: none; }
-.hw-why li { padding: 9px 0 9px 30px; position: relative; color: var(--text); border-top: 1px solid var(--line); }
-.hw-why li:first-child { border-top: 0; }
-.hw-why li::before { content: "✓"; position: absolute; left: 0; color: var(--orange); font-weight: 700; }
+.hw-top .card strong { color: var(--text); font-weight: 600; }
 .hw-note { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
 .hw-steps { list-style: none; counter-reset: hw; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .hw-steps li { counter-increment: hw; position: relative; padding: 28px 28px 28px 88px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
@@ -422,7 +406,6 @@ figcaption strong { color: var(--text); }
 .hw-steps p { margin: 0; color: var(--muted); }
 .hw-steps strong { color: var(--text); }
 @media (max-width: 860px) {
-  .hw-pick { grid-template-columns: 1fr; padding: 28px; gap: 20px; }
   .hw-steps { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {

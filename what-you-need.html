@@ -1,12 +1,12 @@
 ---
 layout: default
 title: "What you need to run an event — AXti.me RM"
-description: "The equipment a club needs to run autocross with AXti.me RM: one laptop or Raspberry Pi, a timer or a phone, a Wi-Fi router, and the phones volunteers already carry."
+description: "The equipment a club needs to run autocross with AXti.me RM: one laptop or Raspberry Pi, a timer or a phone, a Wi-Fi router and access point, and the phones volunteers already carry."
 ---
   <main>
     <div class="page-hero wrap">
       <span class="badge">What you need</span>
-      <h1>One computer, one router, and the phones you already have.</h1>
+      <h1>One computer, a Wi-Fi network, and the phones you already have.</h1>
       <p>RM runs the whole event from one laptop or Raspberry Pi. Everyone else joins over the event's own Wi-Fi, with no internet and no app to install.</p>
     </div>
 
@@ -31,13 +31,16 @@ description: "The equipment a club needs to run autocross with AXti.me RM: one l
           <div class="need-num">2</div>
           <div>
             <h2>A timer, or a phone</h2>
-            <p>RM reads timers over a serial port, which on a modern computer means a USB-to-serial cable.</p>
+            <p>RM reads timers over a serial port, which on a modern computer means a USB-to-serial cable. It speaks three timer languages: <strong>JaCircuits Normal</strong> (finished times only), <strong>JaCircuits Chrono</strong> (start, finish, up to two splits and the timer's reset buttons) and <strong>Race America TLink</strong>. Many timers can speak one of them.</p>
             <ul>
-              <li><strong>JaCircuits Normal:</strong> timers that send only finished times.</li>
-              <li><strong>JaCircuits Chrono:</strong> start, finish, up to two splits and the timer's reset buttons.</li>
+              <li><strong>JA Circuits:</strong> its timers in Normal or Chrono mode.</li>
+              <li><strong>FarmTek Polaris:</strong> set its interface type to JAC Chrono or JAC Normal.</li>
               <li><strong>Race America TLink:</strong> start and finish sensors, with battery levels.</li>
+              <li><strong>Race America AC4:</strong> its standard output, as JaCircuits Normal.</li>
+              <li><strong>Any other timer</strong> that can send JaCircuits Chrono or Normal output.</li>
               <li><strong>No timer?</strong> The Manual Timer screen times runs from a phone at the start and finish, which works for practice days and small events.</li>
             </ul>
+            <p>Have a timer that isn't listed? RM's Timer test page records what it sends, so the developers can add it.</p>
             <p class="need-links"><a href="https://docs.axti.me/timing-hardware">Timing hardware →</a></p>
           </div>
         </div>
@@ -45,11 +48,12 @@ description: "The equipment a club needs to run autocross with AXti.me RM: one l
         <div class="need">
           <div class="need-num">3</div>
           <div>
-            <h2>A Wi-Fi router</h2>
-            <p>A small travel router makes the event's network. It doesn't need an internet connection. Plug the RM computer into it with a cable when you can, so the Wi-Fi is left for phones.</p>
+            <h2>A Wi-Fi router and an access point</h2>
+            <p>A basic Wi-Fi router makes the event's network, and it doesn't need an internet connection. One router rarely covers a whole site, so most events add an access point out at grid or the far end of the paddock, joined to the router by a cable. Plug the RM computer into the router with a cable too when you can, so the Wi-Fi is left for phones.</p>
             <ul>
-              <li><strong>Most events:</strong> one travel router is the usual setup.</li>
-              <li><strong>A big event:</strong> 150 to 200 phones is a lot for a pocket router. Use one rated for 100 or more clients, or add a second access point.</li>
+              <li><strong>Most events:</strong> a router at the timing table plus one access point, so phones get a signal at grid, the start line and in the paddock.</li>
+              <li><strong>A small site or practice day:</strong> the router alone can be enough when everyone is close to the timing table.</li>
+              <li><strong>A big event:</strong> 150 to 200 phones is a lot. Pick a router and access points rated for 100 or more clients each, or add another access point.</li>
               <li>Turn off client (AP) isolation, which "guest" networks often turn on, or phones can't reach RM.</li>
             </ul>
             <p class="need-links"><a href="https://docs.axti.me/event-network">Event-day network →</a></p>

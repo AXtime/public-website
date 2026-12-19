@@ -391,6 +391,7 @@ figcaption strong { color: var(--text); }
 /* Timing hardware page */
 .hw-top { border-top: 0; padding-top: 0; }
 .hw-top .card strong { color: var(--text); font-weight: 600; }
+.hw-highlight { border-color: rgba(247,148,29,.6); background: linear-gradient(135deg, rgba(247,148,29,.14), rgba(242,101,34,.04)), var(--surface); }
 .hw-note { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
 .hw-steps { list-style: none; counter-reset: hw; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .hw-steps li { counter-increment: hw; position: relative; padding: 28px 28px 28px 88px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }

@@ -1,6 +1,18 @@
+  {%- comment -%} TTOD sponsors' logos (sponsor.html tiers), from _data/sponsors.yml. {%- endcomment -%}
+  {%- assign ttod = site.data.sponsors.ttod | where_exp: "p", "p.logo" -%}
+  {%- if ttod.size > 0 %}
+  <div class="footer-sponsors">
+    <div class="wrap">
+      <a href="{{ '/sponsor.html' | relative_url }}">Kept free by</a>
+      {%- for p in ttod %}
+      {% if p.url %}<a href="{{ p.url }}" rel="noopener">{% endif %}<img src="{{ p.logo | relative_url }}" alt="{{ p.name }}">{% if p.url %}</a>{% endif %}
+      {%- endfor %}
+    </div>
+  </div>
+  {%- endif %}
   <footer>
     <div class="wrap">
       <img src="{{ '/media/axti-logo-horiz-282w.png' | relative_url }}" alt="AXti.me" width="282" height="44">
-      <span><a href="{{ '/features.html' | relative_url }}" style="color:var(--muted)">Features</a> · <a href="{{ '/what-you-need.html' | relative_url }}" style="color:var(--muted)">What you need</a> · <a href="{{ '/download.html' | relative_url }}" style="color:var(--muted)">Download</a> · <a href="{{ '/releases.html' | relative_url }}" style="color:var(--muted)">Release notes</a> · <a href="{{ '/roadmap.html' | relative_url }}" style="color:var(--muted)">Roadmap</a> · <a href="https://docs.axti.me" style="color:var(--muted)">Docs</a> · <a href="{{ '/live.html' | relative_url }}" style="color:var(--muted)">Live results</a> · <a href="{{ '/mission.html' | relative_url }}" style="color:var(--muted)">Mission and values</a> · <a href="https://github.com/AXtime/axtime-rm" style="color:var(--muted)">GitHub</a> · <a href="https://github.com/AXtime/axtime-rm/discussions" style="color:var(--muted)">Discussions</a> · <a href="{{ '/sponsor.html' | relative_url }}" style="color:var(--muted)">Sponsor</a> · <a href="{{ '/privacy.html' | relative_url }}" style="color:var(--muted)">Privacy</a> · © 2026 AXti.me</span>
+      <span><a href="{{ '/features.html' | relative_url }}" style="color:var(--muted)">Features</a> · <a href="{{ '/what-you-need.html' | relative_url }}" style="color:var(--muted)">What you need</a> · <a href="{{ '/download.html' | relative_url }}" style="color:var(--muted)">Download</a> · <a href="{{ '/releases.html' | relative_url }}" style="color:var(--muted)">Release notes</a> · <a href="{{ '/roadmap.html' | relative_url }}" style="color:var(--muted)">Roadmap</a> · <a href="https://docs.axti.me" style="color:var(--muted)">Docs</a> · <a href="{{ '/live.html' | relative_url }}" style="color:var(--muted)">Live results</a> · <a href="{{ '/mission.html' | relative_url }}" style="color:var(--muted)">Mission and values</a> · <a href="https://github.com/AXtime/axtime-rm" style="color:var(--muted)">GitHub</a> · <a href="https://github.com/AXtime/axtime-rm/discussions" style="color:var(--muted)">Discussions</a> · <a href="{{ '/sponsor.html' | relative_url }}" style="color:var(--muted)">Sponsor</a> · <a href="{{ '/costs.html' | relative_url }}" style="color:var(--muted)">Current costs</a> · <a href="{{ '/privacy.html' | relative_url }}" style="color:var(--muted)">Privacy</a> · © 2026 AXti.me</span>
     </div>
   </footer>

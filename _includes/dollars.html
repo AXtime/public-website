@@ -1,0 +1,11 @@
+{%- comment -%}
+  Whole dollars with a thousands comma: {% include dollars.html v=2665.6 %}
+  gives $2,666. Fine up to $999,999.
+{%- endcomment -%}
+{%- assign d = include.v | round -%}
+{%- if d >= 1000 -%}
+{%- assign th = d | divided_by: 1000 -%}{%- assign rest = d | modulo: 1000 | prepend: '00' | slice: -3, 3 -%}
+${{ th }},{{ rest }}
+{%- else -%}
+${{ d }}
+{%- endif -%}

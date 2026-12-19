@@ -1,0 +1,56 @@
+# What AXti.me costs to run, for the Current costs page (costs.html).
+# Keep it in step with the private expenses sheet. Amounts are US dollars.
+# monthly: the cost per month (a yearly bill divided by 12).
+# estimate: true for a guess, shown with a mark on the page.
+# Update last_updated whenever a number changes.
+last_updated: 2026-12-19
+
+running:
+  - name: AI coding assistants
+    what: Claude and GitHub Copilot, which help a few volunteers build, test and review RM.
+    monthly: 200
+  - name: live.axti.me server
+    what: Live results, club pages and cloud backups (Amazon Lightsail, 2 GB).
+    monthly: 12
+  - name: demo.axti.me server
+    what: The public RM demo anyone can try (Amazon Lightsail, 1 GB).
+    monthly: 7
+  - name: Domain
+    what: axti.me, which also gives every club its own address.
+    monthly: 2.08
+    estimate: true
+  - name: Email
+    what: Sign-up and password emails from live.axti.me (Amazon SES).
+    monthly: 1
+    estimate: true
+  - name: File storage
+    what: Cloud backups and event photos (Cloudflare R2). Free while it fits in 10 GB.
+    monthly: 0
+    estimate: true
+  - name: Free for open source
+    what: GitHub (code, builds, this website), Cloudflare (DNS, secure connections), Codecov.
+    monthly: 0
+
+planned:
+  - name: Apple Developer Program
+    what: Needed to put the iPhone and iPad app in the App Store ($99 a year).
+    monthly: 8.25
+  - name: Test server and snapshots
+    what: A throwaway copy of live.axti.me for testing changes, and server snapshots.
+    monthly: 3
+    estimate: true
+  - name: California filing
+    what: The company's Statement of Information ($20 every two years).
+    monthly: 0.83
+
+one_time:
+  - name: Forming the company
+    what: Attorney, articles of incorporation and IRS filing, so AXti.me is a not-for-profit company and not one person.
+    amount: 2080
+    estimate: true
+  - name: AXti.me trademark
+    what: Registering the name, so forks have to rename (USPTO, one class).
+    amount: 350
+  - name: Google Play developer account
+    what: Needed to publish the Android app.
+    amount: 25

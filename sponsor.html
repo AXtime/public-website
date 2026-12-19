@@ -1,39 +1,69 @@
 ---
 layout: default
-title: "Sponsor AXti.me — coming soon"
-description: "AXti.me RM is free for every club. Sponsorship, coming soon, will pay the shared costs: the live results server, domains, builds and the Apple developer fee."
+title: "Sponsor AXti.me"
+description: "Keep AXti.me RM free for every club. Sponsor tiers from $5 a month, with your name or logo on axti.me, a Founding sponsor mark in the first year, and no strings attached."
 ---
+{%- comment -%}
+  Tiers and perks are written here; the sponsors themselves come from
+  _data/sponsors.yml, and the monthly cost from _data/costs.yml.
+{%- endcomment -%}
+{%- assign run_month = 0 -%}{%- for i in site.data.costs.running -%}{%- assign run_month = run_month | plus: i.monthly -%}{%- endfor -%}
+{%- assign s = site.data.sponsors -%}
+{%- assign count = s.ttod.size | plus: s.podium.size | plus: s.corner.size | plus: s.cone.size -%}
   <main>
     <div class="page-hero wrap">
-      <span class="badge">Coming soon</span>
+      <span class="badge">Sponsor</span>
       <h1>Keep RM free for <span style="color:var(--orange)">every club.</span></h1>
-      <p>RM costs clubs nothing, and it never will. A few shared services still cost money, and sponsors will cover them, so no club and no volunteer has to pay out of pocket.</p>
+      <p>RM costs clubs nothing, and it never will. Running AXti.me costs about {% include dollars.html v=run_month %} a month. Sponsors cover it, and get their name on the board.</p>
+      <div class="ctas" style="margin-top:32px">
+        <a class="btn primary" href="#tiers">Pick a tier</a>
+        <a class="btn" href="{{ '/costs.html' | relative_url }}">See where the money goes</a>
+      </div>
     </div>
 
-    <section>
+    <section id="tiers">
       <div class="wrap">
-        <h2>What sponsorship will pay for</h2>
-        <p class="lead">The costs every club shares, and nothing else.</p>
-        <div class="feature-cards">
-          <div class="card">
-            <h3>The live results server</h3>
-            <p>live.axti.me, where clubs publish results, drivers follow each other's runs, and cloud backups are kept.</p>
+        <h2>Sponsor tiers</h2>
+        <p class="lead">Monthly, or a year at a time. People, businesses and clubs are all welcome at every tier.</p>
+        <div class="tiers">
+          <div class="card tier">
+            <span class="num">CONE</span>
+            <div class="tier-price">$5<small> a month</small></div>
+            <p class="tier-year">or $50 a year</p>
+            <ul>
+              <li>Your name on the sponsor board</li>
+              <li>Our thanks, from every club that uses RM</li>
+            </ul>
           </div>
-          <div class="card">
-            <h3>Hosting, storage, domains, etc.</h3>
-            <p>Servers, storage for cloud backups, and the axti.me domains: the website, the docs, and every club's own address.</p>
+          <div class="card tier">
+            <span class="num">CORNER WORKER</span>
+            <div class="tier-price">$25<small> a month</small></div>
+            <p class="tier-year">or $250 a year</p>
+            <ul>
+              <li>Your name, linked to your site</li>
+              <li>Everything in Cone</li>
+            </ul>
           </div>
-          <div class="card">
-            <h3>Builds and releases</h3>
-            <p>The automated tests and builds that make every release for Windows, Mac, Raspberry Pi and Linux.</p>
+          <div class="card tier">
+            <span class="num">PODIUM</span>
+            <div class="tier-price">$100<small> a month</small></div>
+            <p class="tier-year">or $1,000 a year</p>
+            <ul>
+              <li>Your logo, linked, on the sponsor board</li>
+              <li>A thank-you in the release notes</li>
+              <li>Everything in Corner worker</li>
+            </ul>
           </div>
-          <div class="card">
-            <h3>The iPhone and iPad app</h3>
-            <p>Apple charges $99 a year to publish an app in the App Store.</p>
-          </div>
-          <div class="card">
-            <h3>AI credits</h3>
-            <p>AI coding assistants that help a small group of volunteers build and maintain RM.</p>
+          <div class="card tier tier-top">
+            <span class="num">TTOD</span>
+            <div class="tier-price">$250<small> a month</small></div>
+            <p class="tier-year">or $2,500 a year</p>
+            <ul>
+              <li>A large logo at the top of the board</li>
+              <li>Your logo in the footer of axti.me</li>
+              <li>Everything in Podium</li>
+            </ul>
+            <p class="tier-note">Top Time of the Day: one TTOD sponsor pays for all of AXti.me for a month.</p>
           </div>
         </div>
       </div>
@@ -41,19 +71,72 @@ description: "AXti.me RM is free for every club. Sponsorship, coming soon, will 
 
     <section>
       <div class="wrap">
-        <h2>How it will work</h2>
+        <h2>More ways to show up</h2>
+        <div class="feature-cards">
+          <div class="card">
+            <h3>Founding sponsor</h3>
+            <p>Sponsor in the first year, at any tier, and your name keeps a Founding sponsor mark on the board for good.</p>
+          </div>
+          <div class="card">
+            <h3>Cover a cost</h3>
+            <p>Pay for one line on the <a href="{{ '/costs.html' | relative_url }}">costs page</a> for a year, such as the live results server at $144, and your name goes next to it.</p>
+          </div>
+          <div class="card">
+            <h3>Supporting club</h3>
+            <p>A big club helping smaller ones is what RM is about. Clubs that sponsor are listed as a Supporting club.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>The sponsor board</h2>
+        {%- if count == 0 %}
+        <div class="card board-empty">
+          <h3>Your name here.</h3>
+          <p>The board is empty for now. The first sponsors become Founding sponsors.</p>
+        </div>
+        {%- else %}
+        {%- assign tiers = "ttod,podium,corner,cone" | split: "," -%}
+        {%- assign labels = "TTOD,Podium,Corner workers,Cones" | split: "," -%}
+        {%- assign big = "ttod,podium" | split: "," -%}
+        {%- for t in tiers -%}
+        {%- assign list = s[t] -%}
+        {%- if list.size > 0 %}
+        <h3 class="board-tier">{{ labels[forloop.index0] }}</h3>
+        <ul class="board board-{{ t }}">
+          {%- for p in list %}
+          <li>
+            {%- if p.url and t != 'cone' %}<a href="{{ p.url }}" rel="noopener">{% endif -%}
+            {%- if p.logo and big contains t %}<img src="{{ p.logo | relative_url }}" alt="{{ p.name }}">{% else %}{{ p.name }}{% endif -%}
+            {%- if p.url and t != 'cone' %}</a>{% endif -%}
+            {%- if p.club %} <span class="board-mark">Supporting club</span>{% endif -%}
+            {%- if p.founding %} <span class="board-mark">Founding sponsor</span>{% endif -%}
+          </li>
+          {%- endfor %}
+        </ul>
+        {%- endif -%}
+        {%- endfor %}
+        {%- endif %}
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>No strings attached</h2>
         <div class="promises" style="margin-top:28px">
           <div class="card">
-            <h3>No strings attached</h3>
-            <p>Sponsors get our thanks and their name on this page. They don't get a say over what goes into RM.</p>
+            <h3>Thanks, not a say</h3>
+            <p>Sponsors get our thanks and their name on axti.me. They don't get a say over what goes into RM.</p>
+          </div>
+          <div class="card">
+            <h3>No ads at your event</h3>
+            <p>Sponsors never appear inside RM, on results or on live.axti.me. Event day belongs to the club.</p>
           </div>
           <div class="card">
             <h3>Every dollar in the open</h3>
-            <p>Money in and money out will be on a public ledger, so anyone can see what it paid for.</p>
-          </div>
-          <div class="card">
-            <h3>Clubs, businesses and people</h3>
-            <p>A big club helping smaller ones, a local shop, or a driver who likes the software: every size of sponsor is welcome.</p>
+            <p>The <a href="{{ '/costs.html' | relative_url }}">costs page</a> shows what AXti.me pays for, and money in and out will be on a public ledger.</p>
           </div>
           <div class="card">
             <h3>Never a fee to use RM</h3>
@@ -65,11 +148,11 @@ description: "AXti.me RM is free for every club. Sponsorship, coming soon, will 
 
     <section class="closer">
       <div class="wrap">
-        <h2>Want to be <span style="color:var(--orange)">the first sponsor?</span></h2>
-        <p>Sponsorship opens soon. Say hello in Discussions, or watch the repository on GitHub to hear when it does.</p>
+        <h2>Want to be <span style="color:var(--orange)">a founding sponsor?</span></h2>
+        <p>Online payments open soon. Until then, say hello in Discussions with the tier you'd like, and we'll set it up with you.</p>
         <div class="ctas">
           <a class="btn primary" href="https://github.com/AXtime/axtime-rm/discussions">Say hello in Discussions</a>
-          <a class="btn" href="https://github.com/AXtime/axtime-rm">Watch on GitHub</a>
+          <a class="btn" href="{{ '/costs.html' | relative_url }}">See current costs</a>
         </div>
       </div>
     </section>

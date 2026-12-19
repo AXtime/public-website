@@ -1,0 +1,9 @@
+# Sponsors shown on sponsor.html, by tier. Add a sponsor only after they've paid
+# and agreed to be listed. Fields: name, url (optional, https), logo (optional,
+# a file under /media/sponsors/, for Podium and TTOD), club: true for a club,
+# founding: true for anyone who joins before the end of the first year.
+# covers: for "Cover a cost" sponsors, the name of the line on costs.html.
+ttod: []
+podium: []
+corner: []
+cone: []

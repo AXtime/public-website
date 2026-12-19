@@ -1,0 +1,121 @@
+---
+layout: default
+title: "Current costs — AXti.me"
+description: "What it costs to run AXti.me each month and year: servers, storage, email, domains and AI coding assistants, what's coming next, and what sponsorship pays for."
+---
+{%- comment -%}
+  Every number comes from _data/costs.yml, and the totals are added up here,
+  so a change there is the only edit needed. Estimates get a mark (*).
+{%- endcomment -%}
+{%- assign c = site.data.costs -%}
+{%- assign sp = site.data.sponsors -%}{%- assign backers = sp.ttod | concat: sp.podium | concat: sp.corner | concat: sp.cone -%}
+{%- assign run_month = 0 -%}{%- for i in c.running -%}{%- assign run_month = run_month | plus: i.monthly -%}{%- endfor -%}
+{%- assign plan_month = 0 -%}{%- for i in c.planned -%}{%- assign plan_month = plan_month | plus: i.monthly -%}{%- endfor -%}
+{%- assign once = 0 -%}{%- for i in c.one_time -%}{%- assign once = once | plus: i.amount -%}{%- endfor -%}
+{%- assign run_year = run_month | times: 12 -%}{%- assign plan_year = plan_month | times: 12 -%}
+{%- assign all_month = run_month | plus: plan_month -%}{%- assign all_year = all_month | times: 12 -%}
+  <main>
+    <div class="page-hero wrap">
+      <span class="badge">Current costs</span>
+      <h1>Every dollar, <span style="color:var(--orange)">in the open.</span></h1>
+      <p>RM is free for every club. These are the bills behind it, what's coming next, and what sponsorship pays for.</p>
+    </div>
+
+    <section class="dl-top">
+      <div class="wrap">
+        <div class="cost-totals">
+          <div class="card">
+            <span class="num">RUNNING NOW</span>
+            <div class="cost-big">{% include dollars.html v=run_month %}<small> a month</small></div>
+            <p>{% include dollars.html v=run_year %} a year</p>
+          </div>
+          <div class="card">
+            <span class="num">WITH WHAT'S PLANNED</span>
+            <div class="cost-big">{% include dollars.html v=all_month %}<small> a month</small></div>
+            <p>{% include dollars.html v=all_year %} a year</p>
+          </div>
+          <div class="card">
+            <span class="num">ONE-TIME, COMING UP</span>
+            <div class="cost-big">{% include dollars.html v=once %}</div>
+            <p>Forming the company, the trademark and the Android store</p>
+          </div>
+        </div>
+        <p class="cost-updated">Last updated {{ c.last_updated | date: "%B %-d, %Y" }}. <span class="cost-est">*</span> marks an estimate.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Running now</h2>
+        <p class="lead">What AXti.me pays for today, every month.</p>
+        <div class="cost-table" role="table" aria-label="Running costs">
+          <div class="cost-row cost-head" role="row"><span role="columnheader">Service</span><span role="columnheader">Per month</span><span role="columnheader">Per year</span></div>
+          {%- for i in c.running %}
+          <div class="cost-row" role="row">
+            <span role="cell"><strong>{{ i.name }}</strong>{% if i.estimate %} <span class="cost-est" title="Estimate">*</span>{% endif %}<br><span class="cost-what">{{ i.what }}</span>{% assign by = backers | where: "covers", i.name %}{% if by.size > 0 %}<br><span class="board-mark">Covered by {{ by | map: "name" | join: ", " }}</span>{% endif %}</span>
+            <span role="cell">{% include dollars.html v=i.monthly %}</span>
+            <span role="cell">{% assign y = i.monthly | times: 12 %}{% include dollars.html v=y %}</span>
+          </div>
+          {%- endfor %}
+          <div class="cost-row cost-total" role="row"><span role="cell">Total</span><span role="cell">{% include dollars.html v=run_month %}</span><span role="cell">{% include dollars.html v=run_year %}</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Coming next</h2>
+        <p class="lead">Costs that start soon, as the iPhone app ships and AXti.me becomes a not-for-profit company, so it belongs to the community and not to one person.</p>
+        <div class="cost-table" role="table" aria-label="Planned costs">
+          <div class="cost-row cost-head" role="row"><span role="columnheader">Service</span><span role="columnheader">Per month</span><span role="columnheader">Per year</span></div>
+          {%- for i in c.planned %}
+          <div class="cost-row" role="row">
+            <span role="cell"><strong>{{ i.name }}</strong>{% if i.estimate %} <span class="cost-est" title="Estimate">*</span>{% endif %}<br><span class="cost-what">{{ i.what }}</span>{% assign by = backers | where: "covers", i.name %}{% if by.size > 0 %}<br><span class="board-mark">Covered by {{ by | map: "name" | join: ", " }}</span>{% endif %}</span>
+            <span role="cell">{% include dollars.html v=i.monthly %}</span>
+            <span role="cell">{% assign y = i.monthly | times: 12 %}{% include dollars.html v=y %}</span>
+          </div>
+          {%- endfor %}
+          <div class="cost-row cost-total" role="row"><span role="cell">Adds</span><span role="cell">{% include dollars.html v=plan_month %}</span><span role="cell">{% include dollars.html v=plan_year %}</span></div>
+        </div>
+
+        <h3 class="cost-sub">One-time</h3>
+        <div class="cost-table cost-once" role="table" aria-label="One-time costs">
+          <div class="cost-row cost-head" role="row"><span role="columnheader">Cost</span><span role="columnheader">Once</span></div>
+          {%- for i in c.one_time %}
+          <div class="cost-row" role="row">
+            <span role="cell"><strong>{{ i.name }}</strong>{% if i.estimate %} <span class="cost-est" title="Estimate">*</span>{% endif %}<br><span class="cost-what">{{ i.what }}</span></span>
+            <span role="cell">{% include dollars.html v=i.amount %}</span>
+          </div>
+          {%- endfor %}
+          <div class="cost-row cost-total" role="row"><span role="cell">Total</span><span role="cell">{% include dollars.html v=once %}</span></div>
+        </div>
+        <p class="dl-small">Not counted: insurance for the company, which we'll price once it exists, and California's $800 yearly franchise tax, which a not-for-profit company can ask to be exempt from.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>What's not on this page</h2>
+        <div class="promises" style="margin-top:28px">
+          <div class="card">
+            <h3>Volunteers' time</h3>
+            <p>Everyone who builds, tests and supports RM gives their time for free. Nobody is paid from sponsorship.</p>
+          </div>
+          <div class="card">
+            <h3>Club equipment</h3>
+            <p>Timers, laptops and Wi-Fi at events belong to each club. See <a href="{{ '/what-you-need.html' | relative_url }}">what you need</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closer">
+      <div class="wrap">
+        <h2>One TTOD sponsor runs <span style="color:var(--orange)">all of AXti.me</span> for a month.</h2>
+        <p>Until there are sponsors, these bills come out of the founder's pocket. Sponsorship covers them, so RM stays free for every club.</p>
+        <div class="ctas">
+          <a class="btn primary" href="{{ '/sponsor.html' | relative_url }}">See sponsor tiers</a>
+        </div>
+      </div>
+    </section>
+  </main>

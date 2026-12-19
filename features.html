@@ -12,6 +12,7 @@ description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car
         <a href="#timing">Timing</a>
         <a href="#registration">Registration and workers</a>
         <a href="#results">Results and screens</a>
+        <a href="#backup-computer">Backup computer</a>
         <a href="#more">Everything else</a>
       </nav>
     </div>
@@ -152,6 +153,19 @@ description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car
           </div>
           <figure class="shot"><img src="{{ '/media/screens/leaderboard.webp' | relative_url }}" alt="Season standings: a card per class with each driver's points by event." width="1600" height="900" loading="lazy"></figure>
         </div>
+      </div>
+    </section>
+
+    <section id="backup-computer" class="feature-group">
+      <div class="wrap">
+        <span class="badge">Coming in the next release</span>
+        <h2>When the timing laptop dies, nobody loses a time</h2>
+        <p class="lead">A spare laptop or Raspberry Pi on the same Wi-Fi follows every change, a fraction of a second behind. If the timing laptop dies, even with cars on course, the spare takes over in a couple of minutes and the event carries on with every run.</p>
+        <figure class="video">
+          <video src="{{ '/media/backup-takeover.mp4' | relative_url }}" poster="{{ '/media/backup-takeover-poster.webp' | relative_url }}" width="1600" height="900" muted playsinline controls preload="none" aria-describedby="backup-video-caption"></video>
+          <figcaption id="backup-video-caption">About 2 minutes, no sound, with the demo club. The timing laptop is switched off with two cars on course. The spare takes over, the timer cable moves to it, both cars get their times, and phones switch to the spare by themselves.</figcaption>
+        </figure>
+        <p class="more"><a href="https://docs.axti.me/event-day-backup">Event-day backup in the docs →</a></p>
       </div>
     </section>
 

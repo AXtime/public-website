@@ -1,21 +1,37 @@
 ---
 layout: default
 title: "Features — AXti.me RM"
-description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car Queuer, Cone Counter, Manual Timer, registration, tech, worker check-in, live results, announcer, TV screens and season points."
+description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car Queuer, Cone Counter, Manual Timer, registration, tech, worker check-in, live results, announcer, TV screens, season points, car and event photos, and a backup computer."
 ---
   <main>
     <div class="page-hero wrap">
       <span class="badge">Features</span>
       <h1>A screen for every job on event day.</h1>
       <p>RM splits the old "one timer does everything" job into roles. Each volunteer opens their own screen on a laptop, tablet or phone, and every screen updates within a second of any change.</p>
-      <nav class="feature-nav" aria-label="On this page">
-        <a href="#timing">Timing</a>
-        <a href="#registration">Registration and workers</a>
-        <a href="#results">Results and screens</a>
-        <a href="#backup-computer">Backup computer</a>
-        <a href="#more">Everything else</a>
-      </nav>
     </div>
+
+    {%- comment -%}
+      On-page navigation: sticks to the top of the window while the page
+      scrolls. The chips jump to each section and light up for the one on
+      screen; "All features" lists every feature (features.js fills it in from
+      the h3 headings, so a new feature shows there by itself).
+    {%- endcomment %}
+    <nav class="feature-nav" aria-label="On this page">
+      <div class="wrap feature-nav-inner">
+        <div class="feature-nav-links">
+          <a href="#timing">Timing</a>
+          <a href="#registration">Registration and workers</a>
+          <a href="#results">Results and screens</a>
+          <a href="#photos">Photos</a>
+          <a href="#backup-computer">Backup computer</a>
+          <a href="#more">Everything else</a>
+        </div>
+        <details class="feature-index" hidden>
+          <summary>All features</summary>
+          <div class="feature-index-panel"></div>
+        </details>
+      </div>
+    </nav>
 
     <section id="timing" class="feature-group">
       <div class="wrap">
@@ -24,13 +40,14 @@ description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car
 
         <div class="feature">
           <div>
-            <h3>Time Keeper</h3>
+            <h3 id="time-keeper">Time Keeper</h3>
             <p>The master screen on the timing laptop. The queue, every finished run and the last finish fit in one window, with no scrolling.</p>
             <ul>
               <li>+1 cone, −1 cone, DNF and Rerun on the last finish in one tap, and on every run in the list.</li>
               <li>Keyboard shortcuts on one side of the keyboard: F finishes the next car, C and X add and remove a cone, D marks a DNF.</li>
               <li>Guided fixes for the usual mistakes: the wrong car queued, a missed time, someone who tripped the finish.</li>
               <li>A warning when a car from another run group is in line, so a forgotten run group change gets noticed.</li>
+              <li>A timer icon in the header of every screen shows when the timer is connected, reconnecting or low on battery.</li>
             </ul>
             <a class="docs" href="https://docs.axti.me/features#time-keeper">Time Keeper in the docs →</a>
           </div>
@@ -39,12 +56,13 @@ description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car
 
         <div class="feature">
           <div>
-            <h3>Car Queuer</h3>
+            <h3 id="car-queuer">Car Queuer</h3>
             <p>For the volunteer at the start line. Type a car number on a big keypad, and the car joins the line; when only one driver matches, it's added straight away.</p>
             <ul>
               <li>Search by name or class with the letter pad, or add an unknown car for the Time Keeper to fix later.</li>
               <li>Scan the QR code on a car label with a USB or Bluetooth scanner to queue that exact driver.</li>
               <li>Cars on course are highlighted with a running clock.</li>
+              <li>The event can refuse cars that aren't registered, checked in or teched, and a car from another run group asks before it joins.</li>
             </ul>
             <a class="docs" href="https://docs.axti.me/features#car-queuer">Car Queuer in the docs →</a>
           </div>
@@ -53,7 +71,7 @@ description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car
 
         <div class="feature phone-shot">
           <div>
-            <h3>Cone Counter</h3>
+            <h3 id="cone-counter">Cone Counter</h3>
             <p>A tile for every car, with its number and cones in big type and where it is: on course with a running clock, finished with its time, or next up. Tap a car, choose the station and the cones, and the Time Keeper sees it at once.</p>
             <p>Each cone is stored with its station, so the announcer and the driver's page can show where it was hit. Several cone counters can work at once.</p>
             <a class="docs" href="https://docs.axti.me/features#cone-counter">Cone Counter in the docs →</a>
@@ -63,7 +81,7 @@ description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car
 
         <div class="feature phone-shot">
           <div>
-            <h3>Manual Timer</h3>
+            <h3 id="manual-timer">Manual Timer</h3>
             <p>A stopwatch for clubs without timing hardware, for testing and for demos. Big Start and Finish buttons take the time the moment they're pressed, and the times go to the event exactly like a timer's.</p>
             <p>A car started on one phone is timed on that phone's clock, so Wi-Fi delays don't get into its time. A second phone at the finish can run in finish-only mode.</p>
             <a class="docs" href="https://docs.axti.me/features#manual-timer">Manual Timer in the docs →</a>
@@ -80,10 +98,11 @@ description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car
 
         <div class="feature">
           <div>
-            <h3>Registration and check-in</h3>
+            <h3 id="registration-and-check-in">Registration and check-in</h3>
             <p>Look a member up and register them in one tap, or add a new driver with their car, class and run group. Filters show who is still unpaid, not checked in or not teched.</p>
             <ul>
               <li>Car numbers can't be used twice, and a class brings its run group with it.</li>
+              <li>Car colors come from the club's own list, and the swatch shows beside the car on every screen.</li>
               <li>Print car labels with a QR code; the check-in table and the start line scan it.</li>
               <li>Driver check-in fixes anything that changed since registration: a new car, number or class.</li>
             </ul>
@@ -94,7 +113,7 @@ description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car
 
         <div class="feature phone-shot">
           <div>
-            <h3>Tech inspection</h3>
+            <h3 id="tech-inspection">Tech inspection</h3>
             <p>A checklist of every registered car on the inspector's phone. Tick a car when it passes; it saves straight away, and registration sees it.</p>
             <a class="docs" href="https://docs.axti.me/features#tech-inspector">Tech inspection in the docs →</a>
           </div>
@@ -103,7 +122,7 @@ description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car
 
         <div class="feature">
           <div>
-            <h3>Worker check-in</h3>
+            <h3 id="worker-check-in">Worker check-in</h3>
             <p>Records who works which station in each session, from the gate and the starter to every course station. Each station shows who is already there.</p>
             <a class="docs" href="https://docs.axti.me/features#worker-check-in">Worker check-in in the docs →</a>
           </div>
@@ -119,9 +138,10 @@ description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car
 
         <div class="feature phone-shot">
           <div>
-            <h3>Live results on every phone</h3>
+            <h3 id="live-results-on-every-phone">Live results on every phone</h3>
             <p>Class, PAX, overall and run group results, updated the moment a car finishes, with the top times of the day: overall, PAX, ladies, men, FUN class and the cone killer.</p>
             <p>Drivers star their car to keep it at the top, and tap any driver to see every run. After the event, the same page shows the final results.</p>
+            <p>Add it to the home screen like an app, and the results open even when the Wi-Fi drops out.</p>
             <a class="docs" href="https://docs.axti.me/features#live-results">Live results in the docs →</a>
           </div>
           <figure class="shot"><img src="{{ '/media/screens/results.webp' | relative_url }}" alt="Live results on a phone: top times of the day and the PAX standings." width="780" height="1300" loading="lazy"></figure>
@@ -129,7 +149,7 @@ description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car
 
         <div class="feature">
           <div>
-            <h3>Announcer</h3>
+            <h3 id="announcer">Announcer</h3>
             <p>Every finish as it happens, with the class place it earned, how many places it gained, the time cut from the driver's best and the gap to the leader. The car about to finish, the cars on course and who is up next sit beside it.</p>
             <a class="docs" href="https://docs.axti.me/features#announcer">Announcer in the docs →</a>
           </div>
@@ -138,7 +158,7 @@ description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car
 
         <div class="feature">
           <div>
-            <h3>Screens for a TV</h3>
+            <h3 id="screens-for-a-tv">Screens for a TV</h3>
             <p>The timer display shows the last finish in huge type with who is on course and up next. On Course shows running clocks for every car on course, and Chrono shows timer boxes with splits for the timing crew.</p>
             <a class="docs" href="https://docs.axti.me/features#chrono-display">TV screens in the docs →</a>
           </div>
@@ -147,11 +167,60 @@ description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car
 
         <div class="feature">
           <div>
-            <h3>Season points and standings</h3>
+            <h3 id="season-points-and-standings">Season points and standings</h3>
             <p>Class and PAX points for every event, from a points table or best-time percentage, with drops so only a driver's best events count. The standings update as times come in, and a TV can stay on one class.</p>
             <a class="docs" href="https://docs.axti.me/features#season-leaderboards">Standings in the docs →</a>
           </div>
           <figure class="shot"><img src="{{ '/media/screens/leaderboard.webp' | relative_url }}" alt="Season standings: a card per class with each driver's points by event." width="1600" height="900" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="photos" class="feature-group">
+      <div class="wrap">
+        <h2>Photos of the cars and the day</h2>
+        <p class="lead">Off until a club turns them on. Photos stay on the event computer and need no internet, except the copy to live.axti.me.</p>
+
+        <div class="feature phone-shot">
+          <div>
+            <h3 id="car-photos">Car photos</h3>
+            <p>Registration, driver check-in and tech take a photo of each car with the phone's camera. A small copy then shows on the Car Queuer, the Time Keeper queue and the Cone Counter tiles, so volunteers can spot the car in line.</p>
+            <ul>
+              <li>A member's car keeps its photo for next time, so nobody takes it again at the next event.</li>
+              <li>A driver can ask to keep their car off public pages.</li>
+              <li>Location and other hidden data are removed from every photo.</li>
+            </ul>
+            <a class="docs" href="https://docs.axti.me/photos#car-photos">Car photos in the docs →</a>
+          </div>
+          <figure class="shot"><img src="{{ '/media/screens/car-photo.webp' | relative_url }}" alt="Driver check-in on a phone, with a car's photo opened large over the list of entries, each with a small photo beside its car number." width="780" height="1300" loading="lazy"></figure>
+        </div>
+
+        <div class="feature phone-shot">
+          <div>
+            <h3 id="event-photos-from-everyone">Event photos from everyone</h3>
+            <p>Anyone at the event can send photos from their own phone over the event Wi-Fi: scan the photo sign by registration or the grid, pick photos, tag the cars by number and add a caption and credit.</p>
+            <ul>
+              <li>Photos from spectators wait for approval; the club's Photographer and admins check them, several at a time.</li>
+              <li>Or keep uploads to people with the event's Photo PIN.</li>
+              <li>A gallery on the event page, with each photo's car numbers, caption and credit, and a search by car number.</li>
+            </ul>
+            <a class="docs" href="https://docs.axti.me/photos#event-photos">Event photos in the docs →</a>
+          </div>
+          <figure class="shot"><img src="{{ '/media/screens/photo-upload.webp' | relative_url }}" alt="The Send photos page on a phone: a name for the credit, a caption, car 24 tagged, the consent tick and Choose photos." width="780" height="1300" loading="lazy"></figure>
+        </div>
+
+        <div class="feature">
+          <div>
+            <h3 id="galleries-online-too">Galleries, online too</h3>
+            <p>Approved photos show in the event's gallery on RM's results screens. With the club on live.axti.me, they go online with the results, after the results so they never hold up a time.</p>
+            <ul>
+              <li>The USB live backup copies the photos too.</li>
+              <li>Full-size originals go to the club's private, encrypted photo backup on live.axti.me.</li>
+              <li>Download all of an event's photos as one zip.</li>
+            </ul>
+            <a class="docs" href="https://docs.axti.me/photos">Photos in the docs →</a>
+          </div>
+          <figure class="shot"><img src="{{ '/media/screens/photos.webp' | relative_url }}" alt="An event's Photos page on a laptop: a grid of car photos, each with its car number, caption and credit." width="1600" height="1001" loading="lazy"></figure>
         </div>
       </div>
     </section>
@@ -175,47 +244,77 @@ description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car
         <p class="lead">The parts that keep an event running when something goes wrong, and the club running between events.</p>
         <div class="feature-cards">
           <div class="card">
-            <h3>No internet needed</h3>
+            <h3 id="no-internet-needed">No internet needed</h3>
             <p>One laptop or Raspberry Pi runs the whole event, and phones join over the event Wi-Fi. A QR code on the event page opens it on a phone.</p>
             <p><a href="{{ '/what-you-need.html' | relative_url }}">What you need →</a></p>
           </div>
           <div class="card">
-            <h3>Timing hardware</h3>
-            <p>Timers with the JaCircuits Normal or Chrono interface and Race America TLink sensors, over a USB-to-serial cable. No timer? Use the Manual Timer.</p>
+            <h3 id="timing-hardware">Timing hardware</h3>
+            <p>Timers with the JaCircuits Normal or Chrono interface and Race America TLink sensors, over a USB-to-serial cable, and the Race America scoreboard. No timer? Use the Manual Timer.</p>
             <p><a href="https://docs.axti.me/timing-hardware">Timing hardware →</a></p>
           </div>
           <div class="card">
-            <h3>USB live backup</h3>
+            <h3 id="usb-live-backup">USB live backup</h3>
             <p>Keeps a copy of everything on a USB drive as it happens, so another computer can carry on from the drive if the timing laptop fails.</p>
             <p><a href="https://docs.axti.me/backup-restore">Backup and restore →</a></p>
           </div>
           <div class="card">
-            <h3>Multi-day events</h3>
+            <h3 id="multi-day-events">Multi-day events</h3>
             <p>Two or more days where each driver's best from every day adds up, with combined, combined PAX and combined class results.</p>
             <p><a href="https://docs.axti.me/multi-day-events">Multi-day events →</a></p>
           </div>
           <div class="card">
-            <h3>Moving from RM 2</h3>
+            <h3 id="moving-from-rm-2">Moving from RM 2</h3>
             <p>Import an RM 2.x backup (2.1 to 2.3.7): members and cars, seasons with classes, PAX indexes and points, and every event with its runs.</p>
             <p><a href="https://docs.axti.me/moving-from-rm2">Moving from RM 2.x →</a></p>
           </div>
           <div class="card">
-            <h3>Results online</h3>
+            <h3 id="results-online">Results online</h3>
             <p>When the laptop has internet, RM can publish the event to live.axti.me, so people away from the event can follow along. It catches up by itself after the connection drops.</p>
             <p><a href="{{ '/live.html' | relative_url }}">Live results online →</a></p>
           </div>
           <div class="card">
-            <h3>Print and export</h3>
+            <h3 id="print-and-export">Print and export</h3>
             <p>Printable results, CSV downloads in class, PAX or overall order, car labels, and registration and worker sheets.</p>
             <p><a href="https://docs.axti.me/exports">Exports →</a></p>
           </div>
           <div class="card">
-            <h3>Roles and PINs</h3>
-            <p>Volunteers sign in on their own phone with a PIN for their role, and see only the screens that role needs. Every change goes in the audit log.</p>
+            <h3 id="roles-and-pins">Roles and PINs</h3>
+            <p>Volunteers sign in on their own phone with a PIN for their role, and see only the screens that role needs. Every change goes in the audit log, and an activity log shows who did what on the server.</p>
             <p><a href="https://docs.axti.me/features#event-day-roles-at-a-glance">Roles →</a></p>
           </div>
           <div class="card">
-            <h3>Try it with the demo club</h3>
+            <span class="badge card-badge">Next release</span>
+            <h3 id="announcements">Announcements</h3>
+            <p>Send a message to everyone at the event, or to one run group ("Blue group to grid"). It shows on top of every screen, the timer display too, with no internet needed.</p>
+          </div>
+          <div class="card">
+            <h3 id="members-seasons-and-classes">Members, seasons and classes</h3>
+            <p>The club's members and their cars, imported from a CSV file or added as they register, and each season's classes, PAX indexes and points rules.</p>
+            <p><a href="https://docs.axti.me/features#members">Members in the docs →</a></p>
+          </div>
+          <div class="card">
+            <h3 id="themes-for-sun-and-night">Themes for sun and night</h3>
+            <p>Dark, light, a Sunlight theme for screens in direct sun and a high-contrast one. Every screen switches with one tap, and each device remembers its choice.</p>
+            <p><a href="https://docs.axti.me/features#what-changes-in-rm-3">What changes in RM 3 →</a></p>
+          </div>
+          <div class="card">
+            <h3 id="event-day-recordings">Event-day recordings</h3>
+            <p>RM keeps a recording of each event day, every change in order, with no passwords or PINs. Replay it to find what went wrong, or send an anonymized copy to the developers.</p>
+            <p><a href="https://docs.axti.me/event-recording">Event-day recording →</a></p>
+          </div>
+          <div class="card">
+            <h3 id="timer-test">Timer test</h3>
+            <p>See what your timer sends as it arrives, follow a guided test, and send the recording privately to the developers, so RM can be checked against your exact timer.</p>
+            <p><a href="https://docs.axti.me/timer-capture">Help us support your timer →</a></p>
+          </div>
+          <div class="card">
+            <h3 id="easy-upgrades">Easy upgrades</h3>
+            <p>Server settings opens on an overview of what must be right on race day, with Check for updates. On a Pi, a Linux PC or a Mac, <code>axtime upgrade</code> backs up, installs a new release and rolls back if it fails.</p>
+            <p><a href="https://docs.axti.me/upgrading">Upgrading →</a></p>
+          </div>
+          <div class="card">
+            <h3 id="try-it-with-the-demo-club">Try it with the demo club</h3>
             <p>Add a made-up club with a season of results and today's event, and let the demo timer run it while you try every screen.</p>
             <p><a href="https://docs.axti.me/demo">Demo club →</a></p>
           </div>
@@ -234,3 +333,4 @@ description: "Every screen AXti.me RM gives an autocross event: Time Keeper, Car
       </div>
     </section>
   </main>
+  <script src="{{ '/features.js' | relative_url }}" defer></script>

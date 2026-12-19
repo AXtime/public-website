@@ -1,0 +1,118 @@
+---
+layout: default
+title: "Timing hardware for autocross — AXti.me RM"
+description: "The timers that work with AXti.me RM and how to set each up: FarmTek Polaris, JA Circuits, Race America TLink and AC4, other timers with JaCircuits output, or a phone with no timer at all."
+---
+  <main>
+    <div class="page-hero wrap">
+      <span class="badge">Timing hardware</span>
+      <h1>The timers that work with RM.</h1>
+      <p>RM reads a timer over a USB-to-serial cable and puts each time on the right car by itself. These are the timers it supports today, and how to set each one up.</p>
+    </div>
+
+    <section class="hw-top">
+      <div class="wrap">
+        <div class="feature-cards">
+          <div class="card hw-highlight">
+            <h3>FarmTek Polaris</h3>
+            <p>A timing console with wireless, battery-powered electric eyes (no cables or power connections to the eyes), a 200 foot beam range, and an autocross mode that times up to seven cars on course. Extra pairs of eyes add splits.</p>
+            <p><strong>Set the Polaris to:</strong> JAC Chrono (or JAC Normal)<br><strong>RM interface:</strong> JaCircuits Chrono (or Normal)<br><strong>Cable:</strong> FarmTek's computer interface cable</p>
+            <p><a href="https://farmtek.net/motor_sports.html" target="_blank" rel="noopener">FarmTek →</a></p>
+          </div>
+          <div class="card">
+            <h3>JA Circuits</h3>
+            <p>JA Circuits timers in Normal mode (finished times only) or Chrono mode (starts, finishes, splits and the timer's reset buttons). RM's two JaCircuits interfaces are named after these modes.</p>
+            <p><strong>Set the timer to:</strong> Chrono (or Normal)<br><strong>RM interface:</strong> JaCircuits Chrono (or Normal)</p>
+          </div>
+          <div class="card">
+            <h3>Race America TLink</h3>
+            <p>TLink start and finish sensors. RM reads them directly, with each sensor's battery level and errors on the Hardware page and the Time Keeper's timer badge.</p>
+            <p><strong>RM interface:</strong> TLink Direct</p>
+            <p><a href="https://www.raceamerica.com/" target="_blank" rel="noopener">Race America →</a></p>
+          </div>
+          <div class="card">
+            <h3>Race America AC4</h3>
+            <p>The AC4's standard output, which sends finished times only.</p>
+            <p><strong>RM interface:</strong> JaCircuits Normal</p>
+            <p><a href="https://www.raceamerica.com/" target="_blank" rel="noopener">Race America →</a></p>
+          </div>
+          <div class="card">
+            <h3>Other JaCircuits-compatible timers</h3>
+            <p>A timer that can send JaCircuits Chrono or JaCircuits Normal output over a serial cable should work the same way.</p>
+            <p><strong>RM interface:</strong> JaCircuits Chrono or Normal, to match the timer</p>
+          </div>
+          <div class="card">
+            <h3>No timer</h3>
+            <p>The Manual Timer screen times runs from a phone at the start and a phone at the finish, for practice days and small events.</p>
+            <p><a href="https://docs.axti.me/features#manual-timer">Manual Timer in the docs →</a></p>
+          </div>
+        </div>
+        <p class="hw-note">Product details come from each maker's own site and manuals, and FarmTek's are shown with their permission. Timers are listed in alphabetical order, and listing one isn't an endorsement.</p>
+      </div>
+    </section>
+
+    <section class="hw-setup">
+      <div class="wrap">
+        <h2>Which interface to choose</h2>
+        <div class="feature-cards">
+          <div class="card">
+            <h3>JaCircuits Chrono</h3>
+            <p>The timer sends every start, finish and split, and its reset buttons. RM tracks each car on course, so the Time Keeper sees them move and a false finish can be put right.</p>
+          </div>
+          <div class="card">
+            <h3>JaCircuits Normal</h3>
+            <p>The timer sends only finished times. Each one goes to the next car in the queue, in order.</p>
+          </div>
+          <div class="card">
+            <h3>TLink Direct</h3>
+            <p>For Race America TLink sensors: starts and finishes, plus battery levels and sensor errors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="set-up">
+      <div class="wrap">
+        <h2>Connect a timer to RM</h2>
+        <p class="lead">The same four steps for every timer. After the first time, RM finds the timer by itself.</p>
+        <ol class="hw-steps">
+          <li>
+            <h3>Plug in the timer's cable</h3>
+            <p>Timers connect over a serial cable. Most computers today need a USB-to-serial adapter, which some timer makers include with their cable. Plug it in before you start RM.</p>
+          </li>
+          <li>
+            <h3>Set the timer's output</h3>
+            <p>If the timer has more than one output mode, choose the one that matches the interface you'll pick in RM, as listed above. The timer's manual shows where the setting is.</p>
+          </li>
+          <li>
+            <h3>Choose the timer in RM</h3>
+            <p>On <strong>Server settings → Timer</strong> (or an event's Hardware page), turn the timer on, pick the interface and the cable's port, and leave the speed at 9600 unless the timer was changed.</p>
+          </li>
+          <li>
+            <h3>Make the event live and test it</h3>
+            <p>Times only go to the live event. Break the start beam and watch a car appear on course in the Time Keeper, whose timer badge shows the connection.</p>
+          </li>
+        </ol>
+        <p class="need-links"><a href="https://docs.axti.me/timing-hardware">Timing hardware in the docs →</a></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Timer not listed?</h2>
+        <p class="lead" style="margin-bottom:20px">RM's Timer test page records exactly what a timer sends. Send the recording to the developers and they can add support for it.</p>
+        <a class="btn" href="https://docs.axti.me/timer-capture">Help us support your timer</a>
+      </div>
+    </section>
+
+    <section class="closer">
+      <div class="wrap">
+        <h2>The rest of <span style="color:var(--orange)">the kit</span></h2>
+        <p>A timer is one piece. See the computer, Wi-Fi and phones an event needs, then download RM and try it with the demo club.</p>
+        <div class="ctas">
+          <a class="btn primary" href="{{ '/what-you-need.html' | relative_url }}">What you need</a>
+          <a class="btn" href="{{ '/download.html' | relative_url }}">Download RM 3</a>
+        </div>
+      </div>
+    </section>
+  </main>

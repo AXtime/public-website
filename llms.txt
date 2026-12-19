@@ -16,7 +16,7 @@ Key facts:
 ## Website
 
 - [Home](https://axti.me/): what RM 3 is, what's new, how to get involved, questions and answers
-- [Features](https://axti.me/features.html): every event-day screen with a screenshot (Time Keeper, Car Queuer, Cone Counter, Manual Timer, registration, tech, worker check-in, live results, announcer, TV screens, season standings) and the rest (offline, hardware, USB live backup, multi-day, RM 2 import)
+- [Features](https://axti.me/features.html): every event-day screen with a screenshot (Time Keeper, Car Queuer, Cone Counter, Manual Timer, registration, tech, worker check-in, live results, announcer, TV screens, season standings) a video of a backup computer taking over when the timing laptop dies (coming in the next release), and the rest (offline, hardware, USB live backup, multi-day, RM 2 import)
 - [What you need](https://axti.me/what-you-need.html): the equipment for an event (a laptop or Raspberry Pi, a timer or the Manual Timer, a Wi-Fi router, volunteers' phones)
 - [Live results online](https://axti.me/live.html): what live.axti.me does for drivers and clubs
 - [Roadmap](https://axti.me/roadmap.html): now (alpha testing), next (field test, 3.0.0, MotorsportReg import), later (iPhone and iPad app, photos, Pi image, two courses, low-fee registration)

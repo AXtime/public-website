@@ -21,7 +21,7 @@ Key facts:
 - [Live results online](https://axti.me/live.html): what live.axti.me does for drivers and clubs
 - [Roadmap](https://axti.me/roadmap.html): now (alpha testing, photos), next (field test, 3.0.0, MotorsportReg import), later (iPhone and iPad app, Pi image, two courses, low-fee registration)
 - [Release notes](https://axti.me/releases.html): every RM 3 release's notes, newest first (read from GitHub)
-- [Sponsor](https://axti.me/sponsor.html): sponsor tiers (Cone $5, Corner worker $25, Podium $100, TTOD $250 a month), Founding sponsor mark, cover a cost, supporting clubs; no strings attached, no ads in RM
+- [Sponsor](https://axti.me/sponsor.html): sponsor tiers (Cone $5, Corner worker $25, Podium $100, TTOD $250 a month) with stickers, car magnets and T-shirts, Founding sponsor mark, cover a cost, supporting clubs; no strings attached, no ads in RM
 - [Current costs](https://axti.me/costs.html): what AXti.me pays each month and year (servers, storage, email, domain, AI coding assistants), planned and one-time costs, last updated date
 - [Privacy](https://axti.me/privacy.html): what this site and RM collect
 - [Mission and values](https://axti.me/mission.html): why RM exists and the promises behind it (free forever, no internet required, your data stays yours)

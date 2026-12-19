@@ -7,7 +7,7 @@ Key facts:
 - Cost: free. No subscriptions, per-event fees or paid edition. License: GNU AGPL-3.0-only.
 - Runs on: Windows 10 or 11 (64-bit), macOS (Apple silicon and Intel), Raspberry Pi 4 or 5 (64-bit Raspberry Pi OS) and Linux PCs, as a single download with no database to install. Other devices use it from a web browser on the local network.
 - Internet: not needed at the event. Publishing results online at live.axti.me is optional.
-- Timing hardware: JaCircuits Normal and JaCircuits Chrono interfaces and Race America TLink sensors over a serial cable; a Manual Timer screen times runs from a phone without hardware.
+- Timing hardware: JaCircuits Normal and JaCircuits Chrono interfaces and Race America TLink sensors over a serial cable. Recommended timer: FarmTek Polaris set to JAC Chrono. JA Circuits timers and Race America AC4 also work; a Manual Timer screen times runs from a phone without hardware.
 - Event-day roles: registration and check-in, tech inspection, worker check-in, Car Queuer, Cone Counter and Time Keeper, each with its own screen.
 - Results: class, PAX and overall results, top times of the day, announcer and big-screen views, season points with drops, and exports.
 - Moving from RM 2: RM 3 imports RM 2.x backups (2.1 to 2.3.7) with members, seasons and every event's runs.
@@ -18,6 +18,7 @@ Key facts:
 - [Home](https://axti.me/): what RM 3 is, what's new, how to get involved, questions and answers
 - [Features](https://axti.me/features.html): every event-day screen with a screenshot (Time Keeper, Car Queuer, Cone Counter, Manual Timer, registration, tech, worker check-in, live results, announcer, TV screens, season standings), car and event photos (galleries, approval, copies on live.axti.me), a video of a backup computer taking over when the timing laptop dies (coming in the next release), and the rest (offline, hardware, USB live backup, multi-day, RM 2 import, announcements, themes, event-day recordings, timer test, upgrades)
 - [What you need](https://axti.me/what-you-need.html): the equipment for an event (a laptop or Raspberry Pi, a timer or the Manual Timer, a Wi-Fi router, volunteers' phones)
+- [Timing hardware](https://axti.me/timing-hardware.html): the timers that work with RM: FarmTek Polaris (recommended, set to JAC Chrono, shown with FarmTek's permission) with setup steps, plus JA Circuits, Race America TLink and AC4, any timer with JaCircuits output, and the Manual Timer
 - [Live results online](https://axti.me/live.html): what live.axti.me does for drivers and clubs
 - [Roadmap](https://axti.me/roadmap.html): now (alpha testing, photos), next (field test, 3.0.0, MotorsportReg import), later (iPhone and iPad app, Pi image, two courses, low-fee registration)
 - [Release notes](https://axti.me/releases.html): every RM 3 release's notes, newest first (read from GitHub)

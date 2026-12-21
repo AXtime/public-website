@@ -188,18 +188,4 @@ description: "Free, open-source registration, timing and live results software f
     </section>
   </main>
 
-  <script>
-    document.getElementById('share').addEventListener('click', async () => {
-      const url = 'https://axti.me';
-      const label = document.getElementById('share-label');
-      try {
-        if (navigator.share) {
-          await navigator.share({ title: 'AXti.me RM is now open source', url });
-        } else {
-          await navigator.clipboard.writeText(url);
-          label.textContent = 'Link copied ✓';
-          setTimeout(() => { label.textContent = 'Copy the link →'; }, 2000);
-        }
-      } catch (e) {}
-    });
-  </script>
+  <script src="{{ '/share.js' | relative_url }}" defer></script>

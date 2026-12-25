@@ -8,8 +8,9 @@ description: "Download the latest AXti.me RM 3 release for Windows, Mac, Linux o
   Stable (newest full release) and Preview (newest prerelease, shown only when
   it's newer than Stable). GitHub's /releases/latest skips prereleases, so the
   page reads the release list instead.
-  Without JavaScript, or if GitHub doesn't answer, every link still goes to
-  the releases page, so the page always works.
+  If the API doesn't answer, the version comes from the repository's files.
+  Without JavaScript, or if neither answers, every link still goes to the
+  releases page, so the page always works.
 {%- endcomment -%}
 {%- assign releases = 'https://github.com/AXtime/axtime-rm/releases' -%}
   <main>

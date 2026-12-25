@@ -247,21 +247,34 @@
     $('start-title').focus({ preventScroll: true });
   }
 
-  function setUpSteps(pick) {
+  function setUpSteps(pick, loaded) {
     const tabs = [...document.querySelectorAll('#start-tabs button')];
     const linked = tabs.find((tab) => location.hash === `#start-${tab.dataset.system}`);
     showSteps(linked ? linked.dataset.system : pick ? BUILDS[pick.key].system : 'windows');
     $('start-tabs').hidden = false;
     $('next-steps').classList.add('start-tabbed');
     for (const tab of tabs) tab.addEventListener('click', () => showSteps(tab.dataset.system));
-    if (linked) $('next-steps').scrollIntoView();
+    if (linked) {
+      $('next-steps').scrollIntoView();
+      // The release details arrive above the steps and push them down: go back to them,
+      // unless the visitor has moved on by then.
+      let moved = false;
+      for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) {
+        addEventListener(type, () => (moved = true), { once: true, passive: true });
+      }
+      loaded.then(() => moved || $('next-steps').scrollIntoView());
+    }
     document.addEventListener('click', onDownload);
   }
 
   async function main() {
     const pick = await detectBuild();
     showComputer(pick);
-    setUpSteps(pick);
+    const loaded = showReleases(pick);
+    setUpSteps(pick, loaded);
+  }
+
+  async function showReleases(pick) {
     let channels;
     try {
       channels = await loadChannels();

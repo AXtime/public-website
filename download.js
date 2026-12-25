@@ -34,7 +34,10 @@
     };
 
   async function get(url, headers) {
-    const res = await fetch(url, { headers, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const signal = AbortSignal.timeout?.(TIMEOUT_MS);
+    let res = await fetch(url, { headers, signal });
+    // GitHub sometimes answers 503 for a moment, and the browser can keep that answer.
+    if (res.status >= 500) res = await fetch(url, { headers, signal, cache: 'no-store' });
     if (!res.ok) throw new Error(`${url} answered ${res.status}`);
     return res.json();
   }
@@ -218,6 +221,8 @@
       try {
         const release = await loadNewest();
         show(release, release.prerelease ? 'preview' : 'stable', pick);
+        // This source can't tell whether the files are up yet or if there's a stable release.
+        $('dl-list-note').hidden = false;
       } catch (e2) {} // Keep the links to the releases page.
       return;
     }

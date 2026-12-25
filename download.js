@@ -13,13 +13,13 @@
   const CACHE_KEY = 'axtime-releases';
   const CACHE_MS = 10 * 60 * 1000;
 
-  /** The builds we offer, by the end of the asset name. */
+  /** The builds we offer, by the end of the asset name, and whose next steps they need. */
   const BUILDS = {
-    win: { asset: 'win-x64.zip', label: 'Windows' },
-    macArm: { asset: 'darwin-arm64.zip', label: 'Mac with Apple silicon' },
-    macIntel: { asset: 'darwin-x64.zip', label: 'Mac with Intel' },
-    pi: { asset: 'linux-arm64.tar.gz', label: 'Raspberry Pi' },
-    linux: { asset: 'linux-x64.tar.gz', label: 'Linux PC' },
+    win: { asset: 'win-x64.zip', label: 'Windows', system: 'windows' },
+    macArm: { asset: 'darwin-arm64.zip', label: 'Mac with Apple silicon', system: 'mac' },
+    macIntel: { asset: 'darwin-x64.zip', label: 'Mac with Intel', system: 'mac' },
+    pi: { asset: 'linux-arm64.tar.gz', label: 'Raspberry Pi', system: 'pi' },
+    linux: { asset: 'linux-x64.tar.gz', label: 'Linux PC', system: 'linux' },
   };
 
   const $ = (id) => document.getElementById(id);
@@ -156,7 +156,7 @@
         day: 'numeric',
       });
 
-    for (const tab of document.querySelectorAll('.dl-channels button')) {
+    for (const tab of document.querySelectorAll('#dl-channels button')) {
       tab.setAttribute('aria-selected', String(tab.dataset.channel === channel));
     }
     $('dl-version').textContent = `Version ${version}`;
@@ -214,9 +214,54 @@
     }
   }
 
+  /** Show the next steps for one kind of computer. */
+  function showSteps(system) {
+    for (const tab of document.querySelectorAll('#start-tabs button')) {
+      const on = tab.dataset.system === system;
+      tab.setAttribute('aria-selected', String(on));
+      $(`start-${tab.dataset.system}`).hidden = !on;
+    }
+  }
+
+  /**
+   * After a click on one of our files, bring up that computer's next steps with the file's
+   * real name in the commands. A page can't see when a download finishes, so this happens as
+   * it starts. Links that open GitHub instead (no release found) are left alone.
+   */
+  function onDownload(event) {
+    const link = event.target.closest('a[href*="/releases/download/"]');
+    const build = link && Object.values(BUILDS).find((b) => link.href.endsWith(`-${b.asset}`));
+    if (!build) return;
+    const name = link.href.split('/').pop();
+    const folder = name.replace(/\.(zip|tar\.gz)$/, '');
+    for (const span of $(`start-${build.system}`).querySelectorAll('.start-folder')) {
+      span.textContent = folder;
+    }
+    $('start-file').textContent = name;
+    $('start-again').href = link.href;
+    $('start-status').hidden = false;
+    showSteps(build.system);
+    // In the address, so a reload or a shared link opens the same steps.
+    history.replaceState(null, '', `#start-${build.system}`);
+    $('next-steps').scrollIntoView();
+    $('start-title').focus({ preventScroll: true });
+  }
+
+  function setUpSteps(pick) {
+    const tabs = [...document.querySelectorAll('#start-tabs button')];
+    const linked = tabs.find((tab) => location.hash === `#start-${tab.dataset.system}`);
+    showSteps(linked ? linked.dataset.system : pick ? BUILDS[pick.key].system : 'windows');
+    $('start-tabs').hidden = false;
+    $('next-steps').classList.add('start-tabbed');
+    for (const tab of tabs) tab.addEventListener('click', () => showSteps(tab.dataset.system));
+    if (linked) $('next-steps').scrollIntoView();
+    document.addEventListener('click', onDownload);
+  }
+
   async function main() {
     const pick = await detectBuild();
     showComputer(pick);
+    setUpSteps(pick);
     let channels;
     try {
       channels = await loadChannels();
@@ -240,7 +285,7 @@
           'There is no stable release of RM 3 yet. The preview is the newest test build.';
         $('dl-channel-note').hidden = false;
       }
-      for (const tab of document.querySelectorAll('.dl-channels button')) {
+      for (const tab of document.querySelectorAll('#dl-channels button')) {
         tab.addEventListener('click', () => {
           const { channel } = tab.dataset;
           if (channels[channel]) show(channels[channel], channel, pick);

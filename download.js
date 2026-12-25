@@ -34,7 +34,10 @@
     };
 
   async function get(url, headers) {
-    const signal = AbortSignal.timeout?.(TIMEOUT_MS);
+    // Not AbortSignal.timeout: older browsers don't have it.
+    const controller = new AbortController();
+    setTimeout(() => controller.abort(), TIMEOUT_MS);
+    const { signal } = controller;
     let res = await fetch(url, { headers, signal });
     // GitHub sometimes answers 503 for a moment, and the browser can keep that answer.
     if (res.status >= 500) res = await fetch(url, { headers, signal, cache: 'no-store' });

@@ -5,7 +5,7 @@
 The [axti.me](https://axti.me) website. GitHub Pages builds it with Jekyll from the `main` branch.
 
 - `index.html`, `mission.html`, `download.html`: the pages (the part between the header and footer).
-- `download.js`: fills in the download page from the GitHub API (newest release, prereleases included), or from the version in the axtime-rm repository when the API doesn't answer; without either the links go to the releases page.
+- `download.js`: fills in the download page from the GitHub API (newest release, prereleases included), or from the version in the axtime-rm repository when the API doesn't answer; without either the links go to the releases page. After a download is clicked it brings up the next steps for that computer (in `download.html`; keep them in line with axtime-rm's `docs/quick-start.md` and `docs/raspberry-pi.md`).
 - `_layouts/default.html`: the page shell every page uses (`<head>`, header, footer).
 - `_includes/header.html`, `_includes/footer.html`: the one shared header and footer. Change the menu here, not in a page.
 - `style.css`: all styles.

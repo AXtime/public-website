@@ -88,27 +88,133 @@ description: "Download the latest AXti.me RM 3 release for Windows, Mac, Linux o
       </div>
     </section>
 
-    <section>
+    {%- comment -%}
+      Next steps after the download. download.js shows one computer's steps at a time and
+      scrolls here when a download is clicked; without it all four lists show. Commands say
+      axtime-* until a file is picked, then its real name. The facts come from
+      docs/quick-start.md and docs/raspberry-pi.md in axtime-rm: keep them the same.
+    {%- endcomment -%}
+    {%- capture setup_step %}
+            <li>
+              <h4>Set up your club</h4>
+              <p>On the same computer, open <a href="http://localhost:5181">http://localhost:5181</a> in a browser. The setup page asks for your club's name and a username and password for you. Write the password down. To look around first, choose <strong>Try the demo club</strong> on the last screen.</p>
+            </li>
+    {%- endcapture -%}
+    {%- capture phones_step %}
+            <li>
+              <h4>Connect phones</h4>
+              <p>Join them to the same Wi-Fi and open <code>http://axtime.local:5181</code>, or the <code>http://192.168…</code> address RM shows if that doesn't open. There is nothing to install on them. See <a href="https://docs.axti.me/event-network">Event-day network</a>.</p>
+            </li>
+    {%- endcapture %}
+
+    <section id="next-steps">
       <div class="wrap">
-        <h2>Next steps</h2>
-        <p class="lead">The guides on docs.axti.me walk you through the first start.</p>
+        <p class="start-status" id="start-status" role="status" hidden><strong>Your download is starting:</strong> <span id="start-file"></span>. When it finishes, follow the steps below. <a id="start-again" href="{{ releases }}">Didn't start? Try again</a></p>
+        <h2 id="start-title" tabindex="-1">Next steps: get RM running</h2>
+        <p class="lead">From the downloaded file to your club's setup page. Already running RM 3? Follow <a href="https://docs.axti.me/upgrading">Upgrading</a> instead, which keeps your data.</p>
+        <div class="dl-channels start-tabs" id="start-tabs" role="tablist" aria-label="Your computer" hidden>
+          <button type="button" role="tab" id="start-tab-windows" data-system="windows" aria-controls="start-windows" aria-selected="false">Windows</button>
+          <button type="button" role="tab" id="start-tab-mac" data-system="mac" aria-controls="start-mac" aria-selected="false">Mac</button>
+          <button type="button" role="tab" id="start-tab-pi" data-system="pi" aria-controls="start-pi" aria-selected="false">Raspberry Pi</button>
+          <button type="button" role="tab" id="start-tab-linux" data-system="linux" aria-controls="start-linux" aria-selected="false">Linux PC</button>
+        </div>
+
+        <div class="start-panel" id="start-windows" role="tabpanel" aria-labelledby="start-tab-windows">
+          <h3>Windows</h3>
+          <ol class="start-steps">
+            <li>
+              <h4>Unzip it</h4>
+              <p>In your Downloads folder, right-click the zip file and choose <strong>Extract All</strong>.</p>
+            </li>
+            <li>
+              <h4>Start RM</h4>
+              <p>Open the new folder, then the <code>axtime-…</code> folder inside it, and double-click <code>axtime.exe</code>. If Windows says it "protected your PC", choose <strong>More info</strong>, then <strong>Run anyway</strong>: RM isn't code-signed yet. When Windows Firewall asks, allow <strong>private networks</strong> so phones can connect. Leave the window that opens running while you use RM.</p>
+              <p class="start-note"><strong>Want RM to start with the computer?</strong> Close that window and <a href="https://docs.axti.me/quick-start#_5-start-it-with-the-computer-optional">install RM as a service</a> before you set up your club, because the service keeps its data in a different folder.</p>
+            </li>{{ setup_step }}{{ phones_step }}
+          </ol>
+        </div>
+
+        <div class="start-panel" id="start-mac" role="tabpanel" aria-labelledby="start-tab-mac">
+          <h3>Mac</h3>
+          <ol class="start-steps">
+            <li>
+              <h4>Unzip it</h4>
+              <p>Double-click the zip file in your Downloads folder. Safari may have unzipped it for you already.</p>
+            </li>
+            <li>
+              <h4>Start RM</h4>
+              <p>Open <strong>Terminal</strong> (press Command-Space and type its name), then run:</p>
+              <pre><code>cd ~/Downloads/<span class="start-folder">axtime-*-darwin-*</span>/
+./axtime</code></pre>
+              <p>The first time, macOS may say it can't check the developer. Open <strong>System Settings → Privacy &amp; Security</strong>, choose <strong>Open Anyway</strong>, and run <code>./axtime</code> again. Leave Terminal open while you use RM.</p>
+            </li>{{ setup_step }}{{ phones_step }}
+          </ol>
+          <p class="start-note"><strong>Want RM to start when you sign in?</strong> Press Control-C to stop it, then run <code>./axtime install-service</code> in the same folder. Your data stays where it is.</p>
+        </div>
+
+        <div class="start-panel" id="start-pi" role="tabpanel" aria-labelledby="start-tab-pi">
+          <h3>Raspberry Pi</h3>
+          <ol class="start-steps">
+            <li>
+              <h4>Copy the file to the Pi</h4>
+              <p>The Pi needs the 64-bit Raspberry Pi OS with SSH turned on. On the computer you downloaded to, open a terminal in your Downloads folder and run this with your own Pi's username and name:</p>
+              <pre><code>scp <span class="start-folder">axtime-*-linux-arm64</span>.tar.gz &lt;user&gt;@&lt;pi-name&gt;.local:</code></pre>
+              <p>If Safari left a file ending in <code>.tar</code>, use that name instead. Downloaded it on the Pi itself? Run <code>cd ~/Downloads</code> there and go to step 3.</p>
+            </li>
+            <li>
+              <h4>Sign in to the Pi</h4>
+              <pre><code>ssh &lt;user&gt;@&lt;pi-name&gt;.local</code></pre>
+            </li>
+            <li>
+              <h4>Unpack and install RM</h4>
+              <pre><code>tar -xf <span class="start-folder">axtime-*-linux-arm64</span>.tar*
+cd <span class="start-folder">axtime-*-linux-arm64</span>/
+sudo ./axtime install-service</code></pre>
+              <p>RM starts now, and again every time the Pi is powered on. <code>axtime status</code> shows its address.</p>
+            </li>
+            <li>
+              <h4>Set up your club</h4>
+              <p>On a laptop on the same network, open <a href="http://axtime.local:5181">http://axtime.local:5181</a>. The setup page asks for your club's name and a username and password for you. Write the password down. To look around first, choose <strong>Try the demo club</strong> on the last screen.</p>
+            </li>{{ phones_step }}
+          </ol>
+          <p class="start-note"><strong>New to the Pi, or stuck?</strong> The <a href="https://docs.axti.me/raspberry-pi#quick-start">Raspberry Pi guide</a> explains every command, and shows how to download RM straight to the Pi.</p>
+        </div>
+
+        <div class="start-panel" id="start-linux" role="tabpanel" aria-labelledby="start-tab-linux">
+          <h3>Linux PC</h3>
+          <ol class="start-steps">
+            <li>
+              <h4>Unpack and start RM</h4>
+              <p>In a terminal, run:</p>
+              <pre><code>cd ~/Downloads
+tar -xzf <span class="start-folder">axtime-*-linux-x64</span>.tar.gz
+cd <span class="start-folder">axtime-*-linux-x64</span>/
+./axtime</code></pre>
+              <p>Leave the terminal open while you use RM.</p>
+              <p class="start-note"><strong>Want RM to start with the computer?</strong> Press Ctrl+C and run <code>sudo ./axtime install-service</code> before you set up your club, because the service keeps its data in a different folder.</p>
+            </li>{{ setup_step }}{{ phones_step }}
+          </ol>
+        </div>
+
+        <h3 class="start-more">Then, before your first event</h3>
         <div class="ways">
-          <a class="card way" href="https://docs.axti.me/quick-start">
-            <h3>Quick start</h3>
-            <p>Start it on Windows, Mac or Linux, set up your club and connect phones.</p>
-            <span class="go">Read the guide →</span>
+          <a class="card way" href="https://docs.axti.me/timing-hardware">
+            <h3>Connect your timer</h3>
+            <p>Plug it in, pick its type and check that times arrive.</p>
+            <span class="go">Set up a timer →</span>
           </a>
-          <a class="card way" href="https://docs.axti.me/raspberry-pi">
-            <h3>Raspberry Pi</h3>
-            <p>Every step from a blank Pi to RM starting on its own at power on.</p>
-            <span class="go">Set up a Pi →</span>
+          <a class="card way" href="https://docs.axti.me/demo">
+            <h3>Practice on the demo club</h3>
+            <p>A made-up club with a live event, to try every screen and train volunteers.</p>
+            <span class="go">See the demo club →</span>
           </a>
-          <a class="card way" href="https://docs.axti.me/upgrading">
-            <h3>Upgrading</h3>
-            <p>Move to a newer version and keep your data. Coming from RM 2.x? See <em>Moving from RM 2.x</em> there.</p>
-            <span class="go">Upgrade RM →</span>
+          <a class="card way" href="https://docs.axti.me/moving-from-rm2">
+            <h3>Coming from RM 2.x?</h3>
+            <p>Bring your members, events and results over from the old version.</p>
+            <span class="go">Move from RM 2.x →</span>
           </a>
         </div>
+        <p class="dl-small">Something not working? See <a href="https://docs.axti.me/troubleshooting">Troubleshooting</a>, or the full <a href="https://docs.axti.me/quick-start">Quick start</a>.</p>
       </div>
     </section>
   </main>

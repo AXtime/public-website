@@ -11,6 +11,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -257,6 +258,31 @@ code { font-size: .92em; background: var(--surface); border: 1px solid var(--lin
 }
 .dl-channels button[aria-selected="true"] { background: var(--orange); color: #111; }
 .dl-channels button:disabled { cursor: default; opacity: .6; }
+/* Next steps after a download */
+.start-status { margin: 0 0 32px; padding: 16px 20px; border: 1px solid rgba(247,148,29,.45); border-radius: 12px; background: rgba(247,148,29,.1); overflow-wrap: anywhere; }
+#start-title:focus { outline: none; }
+.start-tabs { flex-wrap: wrap; border-radius: 24px; margin-bottom: 24px; }
+/* The margin keeps the heading and tabs in view when a link opens one computer's steps. */
+.start-panel { max-width: 760px; margin-bottom: 48px; scroll-margin-top: 300px; }
+.start-tabbed .start-panel > h3 { display: none; }
+.start-steps { list-style: none; counter-reset: start; margin: 0; padding: 0; }
+.start-steps li { counter-increment: start; position: relative; padding: 0 0 28px 60px; }
+.start-steps li::before {
+  content: counter(start);
+  position: absolute; left: 0; top: 0;
+  width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-weight: 700; color: #111;
+  background: linear-gradient(90deg, var(--orange), var(--orange-2));
+}
+.start-steps h4 { margin: 0 0 6px; padding-top: 5px; font-size: 19px; line-height: 28px; }
+.start-steps p { margin: 0 0 10px; color: var(--muted); overflow-wrap: anywhere; }
+.start-steps strong, .start-note strong { color: var(--text); }
+.start-steps pre { margin: 0 0 12px; padding: 14px 16px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; line-height: 1.7; }
+.start-steps pre code { padding: 0; border: 0; background: none; font-size: 14px; }
+.start-note { margin: 0; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); font-size: 16px; }
+.start-more { font-size: 20px; margin: 0 0 16px; }
+@media (max-width: 600px) { .start-steps li { padding-left: 50px; } }
 .dl-channel-note { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
 
 /* Screenshots and the event-day video (home and features pages) */

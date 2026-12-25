@@ -1,9 +1,15 @@
 // Download page: find the newest AXti.me RM releases and point the links at their files.
 // Two channels: Stable is the newest full release, Preview the newest prerelease (shown
 // only when it's newer than Stable). GitHub's /releases/latest skips prereleases, so read
-// the list instead. If anything fails, the page keeps its links to the releases page.
+// the list instead. That API allows 60 requests an hour per network address, which visitors
+// behind one address share, so when it doesn't answer, the version comes from the repository's
+// files (no such limit there). If that fails too, the page still names the visitor's computer
+// and the file to pick, and its links go to the releases page.
 (() => {
   const API = 'https://api.github.com/repos/AXtime/axtime-rm/releases?per_page=30';
+  const RAW = 'https://raw.githubusercontent.com/AXtime/axtime-rm';
+  const RELEASES = 'https://github.com/AXtime/axtime-rm/releases';
+  const TIMEOUT_MS = 8000;
   const CACHE_KEY = 'axtime-releases';
   const CACHE_MS = 10 * 60 * 1000;
 
@@ -27,15 +33,25 @@
       assets: r.assets.map((a) => ({ name: a.name, size: a.size, url: a.browser_download_url })),
     };
 
+  async function get(url, headers) {
+    // Not AbortSignal.timeout: older browsers don't have it.
+    const controller = new AbortController();
+    setTimeout(() => controller.abort(), TIMEOUT_MS);
+    const { signal } = controller;
+    let res = await fetch(url, { headers, signal });
+    // GitHub sometimes answers 503 for a moment, and the browser can keep that answer.
+    if (res.status >= 500) res = await fetch(url, { headers, signal, cache: 'no-store' });
+    if (!res.ok) throw new Error(`${url} answered ${res.status}`);
+    return res.json();
+  }
+
   /** { stable, preview }: either can be null. */
   async function loadChannels() {
     try {
       const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
       if (cached && Date.now() - cached.at < CACHE_MS) return cached.channels;
     } catch (e) {}
-    const res = await fetch(API, { headers: { Accept: 'application/vnd.github+json' } });
-    if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
-    const list = (await res.json())
+    const list = (await get(API, { Accept: 'application/vnd.github+json' }))
       .filter((r) => !r.draft && r.published_at)
       .sort((a, b) => b.published_at.localeCompare(a.published_at));
     const stable = list.find((r) => !r.prerelease) || null;
@@ -47,6 +63,25 @@
       sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), channels }));
     } catch (e) {}
     return channels;
+  }
+
+  /**
+   * The newest release without the API: the version on main, once it's tagged. It has no
+   * date or file sizes, and says nothing about the other channel.
+   */
+  async function loadNewest() {
+    const { version } = await get(`${RAW}/main/package.json`);
+    const tag = `v${version}`;
+    // main gets its new version a little before the release is tagged.
+    await get(`${RAW}/${tag}/package.json`);
+    const file = (name) => ({ name, url: `${RELEASES}/download/${tag}/${name}` });
+    const ends = [...document.querySelectorAll('.dl-file')].map((card) => card.dataset.asset);
+    return {
+      tag,
+      prerelease: version.includes('-'),
+      url: `${RELEASES}/tag/${tag}`,
+      assets: [...ends.map((end) => file(`axtime-${version}-${end}`)), file('SHA256SUMS')],
+    };
   }
 
   /** The CPU architecture ('arm' or 'x86') where the browser says (Chromium only), else ''. */
@@ -91,25 +126,43 @@
     return null;
   }
 
-  const sizeText = (bytes) => `${Math.round(bytes / 1e6)} MB`;
+  const fileText = (a) => (a.size ? `${a.name} · ${Math.round(a.size / 1e6)} MB` : a.name);
   const findAsset = (release, end) => release.assets.find((a) => a.name.endsWith(`-${end}`));
 
-  /** Point the page at one channel's release. */
-  function show(channel, pick, channels) {
-    const release = channels[channel];
+  /** Name the visitor's computer and its file before (or without) knowing the release. */
+  function showComputer(pick) {
+    if (!pick) return;
+    const build = BUILDS[pick.key];
+    const alt = BUILDS[pick.alt];
+    const family = pick.key.startsWith('mac') ? 'Mac' : 'Linux';
+    $('dl-title').textContent = `For ${pick.sure ? build.label : family}`;
+    $('dl-hint').textContent = pick.sure
+      ? `On the releases page, pick the file ending in ${build.asset}.`
+      : `On the releases page, pick the file ending in ${build.asset} (${build.label}) or ${alt.asset} (${alt.label}).`;
+    if (pick.sure) markMatch(build);
+  }
+
+  const markMatch = (build) =>
+    document.querySelector(`.dl-file[data-asset="${build.asset}"]`)?.classList.add('dl-match');
+
+  /** Point the page at one release. */
+  function show(release, channel, pick) {
     const version = release.tag.replace(/^v/, '');
-    const date = new Date(release.published).toLocaleDateString(undefined, {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    });
+    const date =
+      release.published &&
+      new Date(release.published).toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      });
 
     for (const tab of document.querySelectorAll('.dl-channels button')) {
       tab.setAttribute('aria-selected', String(tab.dataset.channel === channel));
     }
     $('dl-version').textContent = `Version ${version}`;
-    $('dl-date').textContent = `Released ${date}`;
+    $('dl-date').textContent = date ? `Released ${date}` : '';
     $('dl-all-version').textContent = `version ${version}`;
+    $('dl-pre').textContent = /-beta/.test(release.tag) ? 'Beta' : 'Alpha';
     $('dl-pre').hidden = !release.prerelease;
     $('dl-warn').hidden = !release.prerelease;
     const sums = release.assets.find((a) => a.name === 'SHA256SUMS');
@@ -118,9 +171,7 @@
     for (const card of document.querySelectorAll('.dl-file')) {
       const asset = findAsset(release, card.dataset.asset);
       card.href = asset ? asset.url : release.url;
-      card.querySelector('.dl-name').textContent = asset
-        ? `${asset.name} · ${sizeText(asset.size)}`
-        : card.dataset.asset;
+      card.querySelector('.dl-name').textContent = asset ? fileText(asset) : card.dataset.asset;
       card.classList.remove('dl-match');
     }
 
@@ -152,10 +203,10 @@
       return;
     }
     $('dl-title').textContent = `For ${build.label}`;
-    $('dl-hint').textContent = `${main.name} · ${sizeText(main.size)}`;
+    $('dl-hint').textContent = fileText(main);
     $('dl-main').textContent = `Download for ${build.label}`;
     $('dl-main').href = main.url;
-    document.querySelector(`.dl-file[data-asset="${build.asset}"]`)?.classList.add('dl-match');
+    markMatch(build);
     if (alt) {
       $('dl-alt').textContent = `Or ${BUILDS[pick.alt].label}`;
       $('dl-alt').href = alt.url;
@@ -164,13 +215,20 @@
   }
 
   async function main() {
+    const pick = await detectBuild();
+    showComputer(pick);
     let channels;
     try {
       channels = await loadChannels();
     } catch (e) {
-      return; // Keep the links to the releases page.
+      try {
+        const release = await loadNewest();
+        show(release, release.prerelease ? 'preview' : 'stable', pick);
+        // This source can't tell whether the files are up yet or if there's a stable release.
+        $('dl-list-note').hidden = false;
+      } catch (e2) {} // Keep the links to the releases page.
+      return;
     }
-    const pick = await detectBuild();
 
     // The switch only shows when there's a preview newer than the stable release.
     if (channels.preview) {
@@ -184,11 +242,13 @@
       }
       for (const tab of document.querySelectorAll('.dl-channels button')) {
         tab.addEventListener('click', () => {
-          if (channels[tab.dataset.channel]) show(tab.dataset.channel, pick, channels);
+          const { channel } = tab.dataset;
+          if (channels[channel]) show(channels[channel], channel, pick);
         });
       }
     }
-    show(channels.stable ? 'stable' : 'preview', pick, channels);
+    const first = channels.stable ? 'stable' : 'preview';
+    show(channels[first], first, pick);
   }
 
   main();

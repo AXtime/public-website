@@ -124,11 +124,11 @@ description: "Download the latest AXti.me RM 3 release for Windows, Mac, Linux o
           <ol class="start-steps">
             <li>
               <h4>Unzip it</h4>
-              <p>In your Downloads folder, right-click the zip file and choose <strong>Extract All</strong>.</p>
+              <p>In your Downloads folder, right-click the zip file and choose <strong>Extract All</strong>. Change the folder it offers to <code>C:\AXtime</code>, so RM isn't lost when Downloads gets cleaned out, then choose <strong>Extract</strong>.</p>
             </li>
             <li>
               <h4>Start RM</h4>
-              <p>Open the new folder, then the <code>axtime-…</code> folder inside it, and double-click <code>axtime.exe</code>. If Windows says it "protected your PC", choose <strong>More info</strong>, then <strong>Run anyway</strong>: RM isn't code-signed yet. When Windows Firewall asks, allow <strong>private networks</strong> so phones can connect. Leave the window that opens running while you use RM.</p>
+              <p>In <code>C:\AXtime</code>, open the <code>axtime-…</code> folder and double-click <code>axtime.exe</code>. If Windows says it "protected your PC", choose <strong>More info</strong>, then <strong>Run anyway</strong>: RM isn't code-signed yet. When Windows Firewall asks, allow <strong>private networks</strong> so phones can connect. Leave the window that opens running while you use RM.</p>
               <p class="start-note"><strong>Want RM to start with the computer?</strong> Close that window and <a href="https://docs.axti.me/quick-start#_5-start-it-with-the-computer-optional">install RM as a service</a> before you set up your club, because the service keeps its data in a different folder.</p>
             </li>{{ setup_step }}{{ phones_step }}
           </ol>
@@ -142,9 +142,11 @@ description: "Download the latest AXti.me RM 3 release for Windows, Mac, Linux o
               <p>Double-click the zip file in your Downloads folder. Safari may have unzipped it for you already.</p>
             </li>
             <li>
-              <h4>Start RM</h4>
-              <p>Open <strong>Terminal</strong> (press Command-Space and type its name), then run:</p>
-              <pre><code>cd ~/Downloads/<span class="start-folder">axtime-*-darwin-*</span>/
+              <h4>Move it out of Downloads and start it</h4>
+              <p>Open <strong>Terminal</strong> (press Command-Space and type its name), then run these. They give RM its own <code>axtime</code> folder in your home folder, so it isn't lost when Downloads gets cleaned out.</p>
+              <pre><code>mkdir -p ~/axtime
+mv ~/Downloads/<span class="start-folder">axtime-*-darwin-*</span>/ ~/axtime/
+cd ~/axtime/<span class="start-folder">axtime-*-darwin-*</span>/
 ./axtime</code></pre>
               <p>The first time, macOS may say it can't check the developer. Open <strong>System Settings → Privacy &amp; Security</strong>, choose <strong>Open Anyway</strong>, and run <code>./axtime</code> again. Leave Terminal open while you use RM.</p>
             </li>{{ setup_step }}{{ phones_step }}
@@ -185,10 +187,10 @@ sudo ./axtime install-service</code></pre>
           <ol class="start-steps">
             <li>
               <h4>Unpack and start RM</h4>
-              <p>In a terminal, run:</p>
-              <pre><code>cd ~/Downloads
-tar -xzf <span class="start-folder">axtime-*-linux-x64</span>.tar.gz
-cd <span class="start-folder">axtime-*-linux-x64</span>/
+              <p>In a terminal, run these. They give RM its own <code>axtime</code> folder in your home folder, so it isn't lost when Downloads gets cleaned out.</p>
+              <pre><code>mkdir -p ~/axtime
+tar -xzf ~/Downloads/<span class="start-folder">axtime-*-linux-x64</span>.tar.gz -C ~/axtime
+cd ~/axtime/<span class="start-folder">axtime-*-linux-x64</span>/
 ./axtime</code></pre>
               <p>Leave the terminal open while you use RM.</p>
               <p class="start-note"><strong>Want RM to start with the computer?</strong> Press Ctrl+C and run <code>sudo ./axtime install-service</code> before you set up your club, because the service keeps its data in a different folder.</p>
